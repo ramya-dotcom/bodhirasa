@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bodhirasa Experiences</title>
-<meta name="description" content="Day-by-day itineraries for Bodhirasa's hands-on cultural journeys, starting with Wayanad and Vadakara.">
+<meta name="description" content="Day-by-day itineraries for Bodhirasa's hands-on cultural journeys, starting with Wayanad.">
 <link rel="icon" href="assets/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,9 +92,14 @@
 .person h3{font-size:1.9rem}
 .person p{color:var(--ink-soft);font-size:.96rem}
 
+.facts-3{grid-template-columns:repeat(3,1fr)}
+.people-2{grid-template-columns:1fr 1fr}
+.pending-day{opacity:.7}
+.pending-day .day-n b{font-size:3rem}
+.pending-day{grid-template-columns:110px 1fr}
 /* book */
 .book{background:linear-gradient(160deg,#2A0F0C,#4A1411 55%,#1A0B0A)}
-.book-in{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,60px);align-items:center}
+.book-in{display:grid;grid-template-columns:1fr;gap:clamp(24px,5vw,60px);align-items:center}
 .book h2{font-size:clamp(2.2rem,4.6vw,3.4rem)}
 .book p{color:#EAD2B0;margin-top:12px;max-width:52ch}
 .inc{list-style:none;margin:0;padding:0;display:grid;gap:9px}
@@ -116,7 +121,8 @@
   .ph.big{grid-column:span 2;grid-row:auto}
 }
 @media (max-width:560px){
-  .facts{grid-template-columns:1fr 1fr}
+  .facts,.facts-3{grid-template-columns:1fr}
+  .people-2{grid-template-columns:1fr}
   .people{grid-template-columns:1fr}
   .person.feat{grid-column:auto}
   .slots li{grid-template-columns:1fr;gap:2px}
@@ -143,7 +149,7 @@
     <div class="wrap">
       <p class="label">Experiences · Depth over display</p>
       <h1>Day by day, <em>hand by hand.</em></h1>
-      <p class="lede">Every Bodhirasa journey is planned with the community that hosts it. Here is exactly how the days unfold: who you'll learn from, what you'll make, what you'll eat, and the stories behind each place.</p>
+      <p class="lede">What a Bodhirasa journey is really like, told from our first beta trip: who you learn from, what you do with your hands, and the people who welcome you in.</p>
     </div>
   </section>
 
@@ -156,217 +162,122 @@
         <p>We start small, one route at a time. More itineraries will be added here as each community is ready for guests.</p>
       </div>
       <div class="listing">
-        <a class="lead-card" href="#wayanad-vadakara">
+        <a class="lead-card" href="#wayanad">
           <svg class="hills" viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 230 Q90 150 180 200 T360 170 T600 190 V380 H0Z" fill="#1d3a22" opacity=".9"/>
             <path d="M0 270 Q120 220 240 260 T480 240 T600 255 V380 H0Z" fill="#14281a"/>
-            <g stroke="#9DB97F" stroke-opacity=".35" stroke-width="1.2" fill="none"><path d="M0 300 Q150 290 300 300 T600 300"/><path d="M0 318 Q150 308 300 318 T600 318"/><path d="M0 336 Q150 326 300 336 T600 336"/></g>
             <circle cx="470" cy="90" r="34" fill="#E6A93A" opacity=".55"/>
           </svg>
-          <span class="label">Beta journey · Kerala · 4 days</span>
-          <h3>Wayanad &amp; Vadakara: Ballads, Kalari and Rice</h3>
-          <p>From the warrior ballads and kalari pits of Vadakara on the Malabar coast, up the Kuttiady ghat to the paddy fields of Wayanad and the people who guard its seeds.</p>
-          <div class="tags"><span>Kalaripayattu</span><span>Theyyam</span><span>Archery</span><span>Ritual cooking</span><span>Pottery</span></div>
+          <span class="label">Beta journey · Kerala · 5 days from Bengaluru</span>
+          <h3>Wayanad: Kalari with a teacher's family</h3>
+          <p>Five days with a kalari teacher and his family in Wayanad: daily kalari and yoga, a traditional kalari massage, home-cooked meals, and the drive home through Nagarhole forest.</p>
+          <div class="tags"><span>Kalari</span><span>Yoga</span><span>Kalari massage</span><span>Home-cooked meals</span><span>Nagarhole forest</span></div>
         </a>
         <div class="side-list">
-          <a class="invite" href="club.html"><small>Invite only · Traveller's Club</small><b>Jallikattu at Pongal</b><span>Mid-January, Madurai belt. Help a family ready their bull in the days before Pongal.</span></a>
-          <a href="index.html#journeys"><small>Coming soon</small><b>Hampi, Coorg, Nilgiris, Kerala backwaters, Temple towns, Puducherry</b><span>Full day-by-day itineraries on the way. See the journeys overview on the homepage.</span></a>
+          <a class="invite" href="club.html"><small>Invite only · Traveller's Club</small><b>Jallikattu during Pongal</b><span>A seasonal journey for members of the Bodhirasa Traveller's Club.</span></a>
+          <a href="index.html#journeys"><small>Coming soon</small><b>More journeys</b><span>Day-by-day itineraries for other routes are on the way.</span></a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= Wayanad & Vadakara ================= -->
-  <section class="trip" id="wayanad-vadakara">
+  <section class="trip" id="wayanad">
     <div class="wrap">
       <div class="trip-head">
-        <p class="label">Itinerary · Beta journey <span class="draft">Draft</span></p>
-        <h2>Wayanad &amp; Vadakara</h2>
-        <span class="ml" lang="ml">വയനാട് · വടകര</span>
+        <p class="label">Itinerary · Beta journey</p>
+        <h2>Wayanad</h2>
+        <span class="ml" lang="ml">വയനാട്</span>
       </div>
 
-      <div class="facts">
-        <div><small>Duration</small><b>4 days, 3 nights</b></div>
-        <div><small>Group</small><b>Up to 8</b></div>
-        <div><small>Season</small><b>Dec–Mar</b></div>
-        <div><small>Starts</small><b>Vadakara station</b></div>
-        <div><small>Ends</small><b>Kozhikode</b></div>
+      <div class="facts facts-3">
+        <div><small>Duration</small><b>5 days</b></div>
+        <div><small>Starts and ends</small><b>Bengaluru</b></div>
+        <div><small>Travel</small><b>By road</b></div>
       </div>
 
       <div class="intro">
         <div>
-          <p class="drop">Vadakara was once the seat of Kadathanadu, the small kingdom that gave Kerala its <i>Vadakkan Pattukal</i>, the northern ballads of kalari warriors like Thacholi Othenan and Unniyarcha. Two hours inland and a thousand metres up, Wayanad's name is often read as <i>vayal nadu</i>, the land of paddy fields.</p>
-          <p>This journey joins the two: the fighting arts and night-long rituals of the coast, and the hill farms where tribal families still grow rice varieties that have all but disappeared. You'll train, cook, weave, shoot and plant, always alongside the people who do it every day.</p>
+          <p class="drop">This journey is built around a kalari teacher and his family in Wayanad. You train with him, eat at his table and get to know his family, until by the last day you're saying goodbye to friends.</p>
+          <p>"Over five days, we'd formed a bond with the people there, especially the kids. Everyone was welcoming and wonderful. We promised to visit again."</p>
+          <p class="note">From a beta traveller's trip diary</p>
         </div>
         <ul class="do-list" aria-label="What you'll do">
-          <li>Train in a Kadathanadan kalari with a gurukkal</li>
-          <li>Help a Theyyam family prepare for the night's ritual</li>
-          <li>Cook a festival meal and eat it on a banana leaf</li>
-          <li>Walk the paddy and seed collection of Padma Shri Cheruvayal Raman</li>
-          <li>Learn to draw a bow with Kurichiya archers</li>
-          <li>Throw a pot at a village potter's wheel</li>
+          <li>Kalari and yoga sessions with your kalari teacher</li>
+          <li>Learn kalari techniques, including self-defence using points on the body</li>
+          <li>A traditional kalari oil massage from a kalari master and his wife</li>
+          <li>Home-cooked meals with your host family</li>
+          <li>The drive home through Nagarhole forest</li>
         </ul>
       </div>
 
       <div class="photos" aria-label="Photos from the beta journey (placeholders)">
-        <div class="ph big a">Theyyam night, Vadakara</div>
-        <div class="ph b">Paddy at Kammana, Wayanad</div>
-        <div class="ph c">Kalari at dawn</div>
-        <div class="ph d">Kuttiady ghat</div>
-        <div class="ph e">Lunch on banana leaf</div>
+        <div class="ph big a">Kalari session</div>
+        <div class="ph b">Valley view, Wayanad</div>
+        <div class="ph c">Kalari massage</div>
+        <div class="ph d">Nagarhole forest</div>
+        <div class="ph e">Meal at the host's home</div>
       </div>
-      <p class="note">Spaces above are for the beta-trip photographs. Stories and photos should lead this page.</p>
 
       <ol class="days">
-        <li class="day">
-          <div class="day-n"><small>DAY</small><b>01</b></div>
+        <li class="day pending-day">
+          <div class="day-n"><small>DAYS</small><b>1–4</b></div>
           <div>
-            <h3>The land of the ballads</h3>
-            <p class="route">Arrive Vadakara · Lokanarkavu · the kalari</p>
-            <ul class="slots">
-              <li><span class="t">Morning</span><p>Arrive at Vadakara station. Your coordinator meets you and takes you to your homestay for a late breakfast of puttu and kadala.</p></li>
-              <li><span class="t">Afternoon</span><p>Story walk through Kadathanadu with a local storyteller. At Lokanarkavu, the temple the ballads tie to Thacholi Othenan, hear the verses sung the way they were passed down.</p></li>
-              <li><span class="t">Evening</span><p>Visit a kalari as the lamps are lit. Watch the evening practice and the prayer at the kalari's shrine, and meet the gurukkal who'll teach you tomorrow.</p></li>
-            </ul>
-          </div>
-          <div class="aside">
-            <div style="--c:var(--saffron)"><small>The story here</small><p>In the ballads, Othenan and Unniyarcha are kalari-trained heroes whose duels and feuds were sung by farm workers in the fields. Many families here still trace themselves to those kalaris.</p></div>
-            <div style="--c:var(--green)"><small>On the plate</small><p>Malabar home cooking: pathiri, fish curry with kudampuli, and unnakaya with evening tea.</p></div>
+            <h3>Details to come</h3>
+            <p class="muted" style="margin-top:10px">We're writing up the first four days of the beta journey.</p>
           </div>
         </li>
 
         <li class="day">
-          <div class="day-n"><small>DAY</small><b>02</b></div>
+          <div class="day-n"><small>DAY</small><b>05</b></div>
           <div>
-            <h3>Oil, fire and the Theyyam night</h3>
-            <p class="route">Kalari class · festival kitchen · Theyyam</p>
+            <h3>A last lesson, and the forest road home</h3>
+            <p class="route">Kalari · kalari massage · Nagarhole · Bengaluru</p>
             <ul class="slots">
-              <li><span class="t">Dawn</span><p>Your first kalari class: an oil rub, the animal stances and the leg swings of <i>meipayattu</i>. Beginners are welcome; the gurukkal adjusts to every body.<span class="hands-on">Hands on</span></p></li>
-              <li><span class="t">Midday</span><p>Join the women of the house to cook for the local shrine festival: grate coconut, stir the payasam in a bronze uruli and serve lunch on banana leaf.<span class="hands-on">Hands on</span></p></li>
-              <li><span class="t">Afternoon</span><p>Sit with the performer's family as they prepare. Help weave tender coconut-leaf ornaments and grind rice and turmeric for the face paint, and learn the story of the deity who will appear tonight.<span class="hands-on">Hands on</span></p></li>
-              <li><span class="t">Night</span><p>The Theyyam. Watch from among the villagers as the performer becomes the deity, often until dawn. Rest is built into the next morning.</p></li>
+              <li><span class="t">Morning</span><p>A final kalari and yoga session, taught by your teacher himself. It moves slowly, with plenty of pauses for questions. He shares some of kalari's tips and tricks, including how to defend yourself using certain points on the body, and you act out situations together.<span class="hands-on">Hands on</span></p></li>
+              <li><span class="t">Late morning</span><p>A traditional kalari massage, the kind practitioners get regularly to keep their bodies in tune after intense training. A kalari master and his wife give the massages with warm oils, and each one lasts about an hour and twenty minutes.</p></li>
+              <li><span class="t">Meals</span><p>Breakfast at your teacher's home, cooked by his wife, then time to talk before packing up. You come back for one last lunch and to say goodbye to the family.</p></li>
+              <li><span class="t">Afternoon</span><p>The drive back to Bengaluru through Nagarhole forest, where deer, bison, monkeys and many birds may cross your path. Dinner on the way in Mysuru, reaching Bengaluru late at night.</p></li>
             </ul>
           </div>
           <div class="aside">
-            <div style="--c:var(--saffron)"><small>The story here</small><p>In Theyyam, the performer, usually from a hereditary community, is believed to become the deity for the night. Villagers bring their worries to the god directly.</p></div>
-            <div style="--c:var(--clay)"><small>Village to village</small><p>Each shrine has its own deity, story, costume and date. Further south, around Kozhikode, a close cousin of the form is called Thira. No two nights are the same.</p></div>
-          </div>
-        </li>
-
-        <li class="day">
-          <div class="day-n"><small>DAY</small><b>03</b></div>
-          <div>
-            <h3>Up the ghat to the seed keeper</h3>
-            <p class="route">Kuttiady ghat · Kammana · archery</p>
-            <ul class="slots">
-              <li><span class="t">Morning</span><p>A slow start after the Theyyam night, then drive up the hairpins of the Kuttiady ghat into Wayanad, stopping for tea where the forest opens up.</p></li>
-              <li><span class="t">Afternoon</span><p>At Kammana, near Mananthavady, spend the afternoon with Padma Shri Cheruvayal Raman at his farm. Walk his paddy and his seed store, and hear how each rice variety belongs to a season, a soil and a ritual.<span class="hands-on">Hands on</span></p></li>
-              <li><span class="t">Evening</span><p>Archery with Kurichiya archers: how a bamboo bow is made, how to stand and how to draw. A friendly contest before dinner.<span class="hands-on">Hands on</span></p></li>
-            </ul>
-          </div>
-          <div class="aside">
-            <div style="--c:var(--green)"><small>The link to the land</small><p>Raman's traditional mud-walled home and paddy have become a living seed bank, kept by a Kurichiya family for whom rice is not just food but part of every festival and rite.</p></div>
-            <div style="--c:var(--saffron)"><small>The story here</small><p>The Kurichiya are known as archers, and fought alongside Pazhassi Raja against the British. Archery is still part of their festivals and contests.</p></div>
-          </div>
-        </li>
-
-        <li class="day">
-          <div class="day-n"><small>DAY</small><b>04</b></div>
-          <div>
-            <h3>Clay, rice and the road home</h3>
-            <p class="route">Potter's wheel · last lunch · Kozhikode</p>
-            <ul class="slots">
-              <li><span class="t">Morning</span><p>At a village potter's home, learn to centre clay and throw a small pot. Help stack the pots for firing; yours is wrapped for the journey home.<span class="hands-on">Hands on</span></p></li>
-              <li><span class="t">Midday</span><p>Cook a farewell lunch with your host using Wayanad's own rice, then share it on the floor of the family kitchen.<span class="hands-on">Hands on</span></p></li>
-              <li><span class="t">Afternoon</span><p>Drive down to Kozhikode for evening trains and flights, with a pot, a handful of seeds and a few stories you can tell as your own.</p></li>
-            </ul>
-          </div>
-          <div class="aside">
-            <div style="--c:var(--green)"><small>On the plate</small><p>Gandhakasala and Jeerakasala, the fragrant small-grained rices of Wayanad, with tapioca, chammanthi and whatever the garden gives that day.</p></div>
-            <div style="--c:var(--clay)"><small>Village to village</small><p>Wayanad is home to several tribal communities, including the Kurichiya, Paniya and Kuruma, each with its own language, dress, harvest songs and ways of farming.</p></div>
+            <div style="--c:var(--saffron)"><small>Kalari tradition</small><p>Your teacher won't share everything. By tradition some knowledge stays within the kalari, and some techniques are too dangerous to teach casually.</p></div>
+            <div style="--c:var(--clay)"><small>From the diary</small><p>"I don't think I've ever felt my body relax that deeply before. The best massage I've ever gotten!"</p></div>
+            <div style="--c:var(--green)"><small>Nagarhole</small><p>A protected forest. Forest officials make sure everyone passing through leaves the wildlife undisturbed and the forest clean.</p></div>
+            <div style="--c:var(--blue)"><small>Prefer more comfort?</small><p>A nearby resort overlooking the valley is an option for travellers who'd like more amenities than a homestay.</p></div>
           </div>
         </li>
       </ol>
-      <p class="note" style="margin-top:22px">Draft itinerary built from the beta-trip outline. Timings, hosts and venues are to be confirmed with the Bodhirasa team before publishing. Theyyam dates depend on each shrine's calendar.</p>
     </div>
   </section>
 
-  <!-- ================= Places ================= -->
-  <section id="places">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><h2>The places, and the stories they hold</h2></div>
-        <p>A place is more than its sights. It's how the land feeds people, what they cook, and how a custom changes from one village to the next.</p>
-      </div>
-      <div class="places">
-        <article class="place">
-          <header><small>Malabar coast · Kozhikode district</small><h3>Vadakara</h3><span class="ml" lang="ml">വടകര</span></header>
-          <dl>
-            <dt>History</dt><dd>Seat of the old Kadathanadu kingdom and the setting of the Vadakkan Pattukal, the ballads of kalari heroes sung across North Malabar.</dd>
-            <dt>The land</dt><dd>Coconut groves, rivers meeting the sea and the laterite earth of the coast. Sacred groves (kavu) still stand beside many homes.</dd>
-            <dt>Food</dt><dd>Malabar home cooking: rice pathiri, coastal fish and mussels, and sweet snacks like unnakaya for evening tea.</dd>
-            <dt>Village to village</dt><dd>The northern style of kalari differs from the southern; and every shrine keeps its own deity, festival date and Theyyam, or Thira as it is called nearer Kozhikode.</dd>
-          </dl>
-        </article>
-        <article class="place">
-          <header><small>Western Ghats · Kerala</small><h3>Wayanad</h3><span class="ml" lang="ml">വയനാട്</span></header>
-          <dl>
-            <dt>History</dt><dd>Home to tribal communities for centuries, and a base of Pazhassi Raja's resistance against the British, with Kurichiya archers at his side.</dd>
-            <dt>The land</dt><dd>Hill paddy, coffee, pepper and forest. Its name is often read as <i>vayal nadu</i>, the land of paddy fields.</dd>
-            <dt>Food</dt><dd>Fragrant Gandhakasala and Jeerakasala rice, tapioca, bamboo shoots and forest greens, cooked simply.</dd>
-            <dt>Village to village</dt><dd>Kurichiya, Paniya, Kuruma and Kattunayakan communities each have their own language, songs, crafts and harvest rites.</dd>
-          </dl>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= People ================= -->
-  <section id="people" class="trip">
+  <section id="people">
     <div class="wrap">
       <div class="sec-head">
         <div><h2>The people you'll learn from</h2></div>
-        <p>Our journeys connect you with the keepers of a tradition. They're your teachers, never performers.</p>
+        <p>Your teachers and hosts on this journey. They're your teachers, never performers.</p>
       </div>
-      <div class="people">
-        <article class="person feat">
+      <div class="people people-2">
+        <article class="person">
           <div class="pic" role="img" aria-label="Portrait to come"></div>
-          <span class="award">Padma Shri, 2023</span>
-          <h3>Cheruvayal Raman</h3>
-          <p>A Kurichiya farmer from Kammana in Wayanad, who has spent decades saving dozens of traditional paddy varieties from disappearing. He grows them every year so the seeds stay alive, and shares them freely.</p>
-          <p class="muted">Day 3 of the Wayanad &amp; Vadakara journey.</p>
+          <h3>Your kalari teacher and his family</h3>
+          <p>He teaches the kalari and yoga sessions and opens his home to you. His wife cooks the family meals, alongside her own job in government service.</p>
         </article>
         <article class="person">
           <div class="pic" role="img" aria-label="Portrait to come"></div>
-          <h3>The gurukkal</h3>
-          <p>A master of a Kadathanadan kalari in Vadakara, who teaches your dawn class on Day 2.</p>
-          <p class="note">Name and portrait to come.</p>
-        </article>
-        <article class="person">
-          <div class="pic" role="img" aria-label="Portrait to come"></div>
-          <h3>The Theyyam family</h3>
-          <p>The hereditary performer and family who let us help them prepare on the night of the ritual.</p>
-          <p class="note">Name and portrait to come.</p>
+          <h3>The kalari master and his wife</h3>
+          <p>A kalari master and his wife who give the traditional kalari massage, with warm oils and practised hands.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ================= Book ================= -->
   <section class="book" id="book">
     <div class="wrap book-in">
       <div>
         <h2>Interested in the next departure?</h2>
-        <p>Send us an enquiry. A trip designer will reply with dates, the cost and a note from your hosts. Groups are small, so places go early in Theyyam season.</p>
+        <p>Send us an enquiry and a trip designer will get back to you with dates and details.</p>
         <div class="ctas"><a class="btn solid" href="index.html#checkin">Send an enquiry</a><a class="btn" href="club.html">About the Traveller's Club</a></div>
       </div>
-      <ul class="inc">
-        <li><b>Stay</b> 3 nights in homestays with private rooms and attached bathrooms</li>
-        <li><b>Food</b> all meals, home-cooked, with one festival meal</li>
-        <li><b>Hands on</b> kalari, festival cooking, Theyyam preparation, archery, pottery</li>
-        <li><b>Travel</b> all ground transport from Vadakara to Kozhikode</li>
-        <li><b>People</b> a coordinator throughout, and fair fees paid to every teacher and host</li>
-      </ul>
     </div>
   </section>
 </main>
