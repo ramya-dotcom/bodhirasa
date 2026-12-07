@@ -17,9 +17,9 @@ Status of each point, and what still needs the client.
 
 | # | Feedback | Status | Where |
 |---|----------|--------|-------|
-| 7 | Experiences page with day-by-day itineraries; Wayanad/Vadakara 4-day beta trip first | Draft | `experiences.html#wayanad-vadakara`. **Itinerary is drafted from public knowledge of the region; please check it against the real beta trip (timings, hosts, venues, price).** |
-| 8 | Stories and history per place: link to land, food, how customs change village to village | Draft | `experiences.html#places` (Vadakara, Wayanad) and per-day "The story here / On the plate / Village to village" notes |
-| 9 | Notable people, e.g. Padma Shri Cheruvayal Raman | Draft | `experiences.html#people`. Gurukkal and Theyyam family cards need names, photos and consent. Confirm Raman's involvement and get permission to feature him. |
+| 7 | Experiences page with day-by-day itineraries; Wayanad beta trip first | In progress | `experiences.html#wayanad`. Day 5 written from the client's trip notes. **Days 1–4 still needed.** |
+| 8 | Stories and history per place: link to land, food, how customs change village to village | Waiting on content | Removed invented place notes. Needs the client's stories for each place. |
+| 9 | Notable people, e.g. Padma Shri Cheruvayal Raman | Waiting on content | Hosts shown by role only until they consent to be named. Raman removed until his involvement is confirmed. |
 
 ## New features
 
@@ -27,12 +27,12 @@ Built as a **working front-end prototype** on `club.html` ("Try the accounts"). 
 
 | # | Feedback | Prototype behaviour |
 |---|----------|---------------------|
-| 10 | Stakeholders rate travellers | Host/stakeholder login lists their trip's travellers. Each rating has three 1–5 questions (respect for customs, took part, kindness to hosts) plus an optional note. A checkbox lets a coordinator enter a rating on a host's behalf, and it's logged as "via <coordinator>". |
+| 10 | Stakeholders rate travellers | Host/stakeholder login lists their trip's travellers. Each rating is one 1–5 star score plus an optional note. (Rating criteria to be decided with the client.) A checkbox lets a coordinator enter a rating on a host's behalf, and it's logged as "via <coordinator>". |
 | 11 | Traveller's Club for highly rated travellers | Admin "Club rules" sets the minimum average and number of ratings, and switches between **Automatic** and **Screened** admission. Screened mode puts eligible travellers in a review queue. |
 | 12 | Exclusive invites (e.g. Jallikattu at Pongal) | Admin creates invites. Only members see them and can RSVP, with seat limits. |
 | 13 | Separate logins: traveller, stakeholder, admin | Three role views. Sign-in is a demo account picker. |
 
-Design choice to confirm: travellers see their club status and how many hosts have rated them, **not** individual scores or notes, so hosts can rate honestly.
+To confirm: in the prototype, travellers see their club status and how many hosts have rated them, not their scores or notes.
 
 ### What going live needs
 - A backend with real authentication and a database, for example Supabase or Firebase (both have auth, phone OTP and row-level access rules).
@@ -48,4 +48,5 @@ Design choice to confirm: travellers see their club status and how many hosts ha
 - [ ] How will rural stakeholders submit ratings: their own login, a simple phone form, or a coordinator entering ratings for them? (The prototype supports self-entry and coordinator entry.)
 - [ ] One page of her notes starts mid-sentence. Please ask her for the full page.
 - [ ] Beta-trip photos, real itinerary details and price, people's names and consent.
-- [ ] Copy promises to check: "ten travellers at most", "private rooms with proper bathrooms", "coordinator on call", and the existing sample stats and prices.
+- [ ] Older homepage sections still hold sample content not from the client: the departures board, the six journeys and route map, packages and prices, the stats (10 travellers, 60%, 3 nights), gallery captions, testimonials, the Hampi "When you arrive" walkthrough and the craft notes.
+- [ ] Days 1–4 of the Wayanad trip, consent to name hosts (Thomas, Ganeshan, Soumya).

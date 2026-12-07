@@ -16,10 +16,6 @@
 .steps4 li::before{content:"0" counter(s);font:700 .72rem var(--mono);letter-spacing:.16em;color:var(--saffron)}
 .steps4 h3{font-size:1.6rem}
 .steps4 p{color:var(--ink-soft);font-size:.95rem}
-.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-.rates div{background:var(--ground);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.rates b{font-family:var(--display);font-size:1.35rem;display:block}
-.rates p{color:var(--ink-soft);font-size:.93rem}
 
 /* prototype */
 .proto{background:var(--sand)}
@@ -75,7 +71,7 @@ textarea{resize:vertical}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
 .empty{color:var(--ink-soft);font-style:italic;font-size:.93rem}
 
-@media (max-width:900px){.steps4{grid-template-columns:1fr 1fr}.signin,.grid2,.rates{grid-template-columns:1fr}}
+@media (max-width:900px){.steps4{grid-template-columns:1fr 1fr}.signin,.grid2{grid-template-columns:1fr}}
 @media (max-width:560px){.steps4{grid-template-columns:1fr}.starpick button{width:44px;height:44px}}
 </style>
 </head>
@@ -99,7 +95,7 @@ textarea{resize:vertical}
     <div class="wrap">
       <p class="label">Members' lounge</p>
       <h1>The Bodhirasa <em>Traveller's Club</em></h1>
-      <p class="lede">On most trips, travellers rate the hosts. On ours, the hosts rate the travellers too. Those the communities welcome most warmly become members, and are invited to journeys we never sell publicly.</p>
+      <p class="lede">Community members and stakeholders rate the travellers who visit them. Highly rated travellers become members of the Bodhirasa Traveller's Club, and are invited to seasonal or one-time trips, like Jallikattu during Pongal.</p>
     </div>
   </section>
 
@@ -109,19 +105,14 @@ textarea{resize:vertical}
     <div class="wrap">
       <div class="sec-head">
         <div><h2>How the club works</h2></div>
-        <p>Membership can't be bought. It's earned by how you take part, and how you treat the people who open their homes and traditions to you.</p>
+        <p>Membership is based on how the communities you visit rate you as a traveller.</p>
       </div>
       <ol class="steps4">
-        <li><h3>Travel</h3><p>Join any Bodhirasa journey and take part: learn, cook, practise and listen.</p></li>
-        <li><h3>Be rated</h3><p>Afterwards, your hosts, teachers and community members rate you as a guest.</p></li>
-        <li><h3>Join the club</h3><p>Travellers with consistently high ratings become members of the Traveller's Club.</p></li>
-        <li><h3>Get invited</h3><p>Members are invited to seasonal and one-time journeys, like Jallikattu at Pongal.</p></li>
+        <li><h3>Travel</h3><p>Join a Bodhirasa journey and take part.</p></li>
+        <li><h3>Be rated</h3><p>Community members and stakeholders rate the travellers who visit them.</p></li>
+        <li><h3>Join the club</h3><p>Highly rated travellers become members of the Traveller's Club.</p></li>
+        <li><h3>Get invited</h3><p>Members are invited to seasonal or one-time trips, like Jallikattu during Pongal.</p></li>
       </ol>
-      <div class="rates">
-        <div><b>Respect for customs</b><p>Did the traveller follow the rules of the home, the kitchen and the shrine?</p></div>
-        <div><b>Took part</b><p>Did they join in and try, or only watch and photograph?</p></div>
-        <div><b>Kindness to hosts</b><p>Were they warm, patient and considerate with the family and community?</p></div>
-      </div>
     </div>
   </section>
 
@@ -148,32 +139,32 @@ textarea{resize:vertical}
 
 <script>
 (function(){
-const KEY='bdr-club-demo-v1';
+const KEY='bdr-club-demo-v2';
 const SEED=()=>({
   settings:{mode:'screened',minAvg:4.5,minRatings:2},
   users:[
     {id:'a1',role:'admin',name:'Bodhirasa admin',sub:'Manages ratings and the club'},
-    {id:'h1',role:'host',name:'Kalari gurukkal',sub:'Teacher · Vadakara'},
-    {id:'h2',role:'host',name:'Theyyam family',sub:'Community · Vadakara'},
-    {id:'h3',role:'host',name:'Homestay host',sub:'Host family · Wayanad'},
+    {id:'h1',role:'host',name:'Kalari teacher',sub:'Demo stakeholder · Wayanad'},
+    {id:'h2',role:'host',name:'Kalari master',sub:'Demo stakeholder · Wayanad'},
+    {id:'h3',role:'host',name:'Host family',sub:'Demo stakeholder · Wayanad'},
     {id:'t1',role:'traveller',name:'Asha Menon',sub:'Bengaluru'},
     {id:'t2',role:'traveller',name:'Rahul Nair',sub:'Dubai (NRI)'},
     {id:'t3',role:'traveller',name:'Meera Iyer',sub:'Pune'},
     {id:'t4',role:'traveller',name:'Sophie Laurent',sub:'Lyon, France'},
     {id:'t5',role:'traveller',name:'Karthik R.',sub:'Chennai'}
   ],
-  trips:[{id:'w1',title:'Wayanad & Vadakara (beta)',dates:'Feb 2026',hosts:['h1','h2','h3'],travellers:['t1','t2','t3','t4','t5']}],
+  trips:[{id:'w1',title:'Wayanad (beta journey)',dates:'Demo trip',hosts:['h1','h2','h3'],travellers:['t1','t2','t3','t4','t5']}],
   ratings:[
-    {id:'r1',trip:'w1',traveller:'t1',host:'h1',respect:5,part:5,kind:5,note:'First up every morning.',coord:'',date:'2026-02-14'},
-    {id:'r2',trip:'w1',traveller:'t1',host:'h3',respect:5,part:4,kind:5,note:'',coord:'',date:'2026-02-15'},
-    {id:'r3',trip:'w1',traveller:'t2',host:'h1',respect:5,part:5,kind:4,note:'',coord:'',date:'2026-02-14'},
-    {id:'r4',trip:'w1',traveller:'t2',host:'h2',respect:5,part:5,kind:5,note:'Helped with the ornaments all evening.',coord:'Coordinator (Anil)',date:'2026-02-15'},
-    {id:'r5',trip:'w1',traveller:'t3',host:'h3',respect:4,part:4,kind:4,note:'',coord:'',date:'2026-02-15'},
-    {id:'r6',trip:'w1',traveller:'t4',host:'h1',respect:4,part:5,kind:4,note:'',coord:'',date:'2026-02-14'},
-    {id:'r7',trip:'w1',traveller:'t4',host:'h2',respect:4,part:4,kind:5,note:'',coord:'Coordinator (Anil)',date:'2026-02-15'}
+    {id:'r1',trip:'w1',traveller:'t1',host:'h1',stars:5,note:'',coord:'',date:'2026-02-14'},
+    {id:'r2',trip:'w1',traveller:'t1',host:'h3',stars:5,note:'',coord:'',date:'2026-02-15'},
+    {id:'r3',trip:'w1',traveller:'t2',host:'h1',stars:5,note:'',coord:'',date:'2026-02-14'},
+    {id:'r4',trip:'w1',traveller:'t2',host:'h2',stars:4,note:'',coord:'Demo coordinator',date:'2026-02-15'},
+    {id:'r5',trip:'w1',traveller:'t3',host:'h3',stars:4,note:'',coord:'',date:'2026-02-15'},
+    {id:'r6',trip:'w1',traveller:'t4',host:'h1',stars:4,note:'',coord:'',date:'2026-02-14'},
+    {id:'r7',trip:'w1',traveller:'t4',host:'h2',stars:4,note:'',coord:'Demo coordinator',date:'2026-02-15'}
   ],
   club:{t1:{status:'member',since:'2026-02-20'},t2:{status:'pending',since:'2026-02-20'}},
-  invites:[{id:'i1',title:'Jallikattu at Pongal',when:'10–15 Jan 2027',place:'Madurai belt, Tamil Nadu',seats:6,desc:'Stay with a family who raise a Jallikattu bull. Help bathe, feed and garland it in the days before Pongal, cook pongal together, and watch the vaadivaasal from the stands.',rsvp:{t1:'yes'}}]
+  invites:[{id:'i1',title:'Jallikattu during Pongal',when:'Pongal · dates to follow',place:'',seats:6,desc:'A one-time trip for club members: help get ready for Jallikattu during Pongal.',rsvp:{t1:'yes'}}]
 });
 let D,me=null,adminTab='club';
 const load=()=>{try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){D=null}if(!D||!D.users)D=SEED();};
@@ -183,7 +174,7 @@ const U=id=>D.users.find(u=>u.id===id);
 const app=document.getElementById('app');
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200);};
 const today=()=>new Date().toISOString().slice(0,10);
-const score=r=>(r.respect+r.part+r.kind)/3;
+const score=r=>r.stars;
 const starStr=v=>'★'.repeat(Math.round(v))+'☆'.repeat(5-Math.round(v));
 function stats(tid){const rs=D.ratings.filter(r=>r.traveller===tid);const n=rs.length;const avg=n?rs.reduce((a,r)=>a+score(r),0)/n:0;
   return {n,avg,eligible:n>=D.settings.minRatings&&avg>=D.settings.minAvg};}
@@ -200,7 +191,7 @@ const badge=st=>`<span class="status ${st}">${statusLabel[st]}</span>`;
 function bar(){return `<div class="app-bar"><div class="who">${me?`<span class="role ${me.role}">${me.role==='host'?'Host / stakeholder':me.role}</span><b>${esc(me.name)}</b><span class="muted">${esc(me.sub)}</span>`:'<b>Sign in</b><span class="muted">Choose a demo account</span>'}</div>${me?'<button class="btn small" data-act="out" type="button">Sign out</button>':''}</div>`;}
 
 function viewSignin(){const col=(role,title,desc)=>`<div class="col"><h3>${title}</h3><p>${desc}</p>${D.users.filter(u=>u.role===role).map(u=>`<button class="acct" type="button" data-act="in" data-id="${u.id}"><span>${esc(u.name)}<small>${esc(u.sub)}</small></span><span aria-hidden="true">→</span></button>`).join('')}</div>`;
-  return `<div class="signin">${col('traveller','Travellers','See your journeys, your club status and any invites.')}${col('host','Hosts & stakeholders','Rate the travellers who visited you. Built to work on a basic phone.')}${col('admin','Admin','Review ratings, run the club and send invites.')}</div>`;}
+  return `<div class="signin">${col('traveller','Travellers','See your journeys, your club status and any invites.')}${col('host','Hosts & stakeholders','Rate the travellers who visited you.')}${col('admin','Admin','Review ratings, run the club and send invites.')}</div>`;}
 
 function viewTraveller(){const s=stats(me.id),st=status(me.id);const trips=D.trips.filter(t=>t.travellers.includes(me.id));
   const inv=st==='member'?D.invites:[];
@@ -210,7 +201,7 @@ function viewTraveller(){const s=stats(me.id),st=status(me.id);const trips=D.tri
     declined:'Thank you for travelling with us. You are welcome on every public journey.'}[st];
   return `<div class="grid2"><div class="panel"><h3>Your club status</h3>${badge(st)}<p style="margin-top:12px">${msg}</p>
     <h4>Your journeys</h4>${trips.length?`<ul class="list">${trips.map(t=>{const n=D.ratings.filter(r=>r.trip===t.id&&r.traveller===me.id).length;return `<li><span><b>${esc(t.title)}</b><br><span class="muted">${esc(t.dates)}</span></span><span class="muted">${n} of ${t.hosts.length} hosts have rated you</span></li>`}).join('')}</ul>`:'<p class="empty">No journeys yet.</p>'}
-    <p class="note" style="margin-top:12px">Individual scores and notes stay private to Bodhirasa, so hosts can rate honestly.</p></div>
+    </div>
     <div class="panel"><h3>Invitations</h3>${inv.length?inv.map(i=>{const r=i.rsvp[me.id];const taken=Object.values(i.rsvp).filter(v=>v==='yes').length;
       return `<div class="invite"><span class="meta">Members only · ${esc(i.when)}</span><h4>${esc(i.title)}</h4><span class="muted">${esc(i.place)} · ${Math.max(0,i.seats-taken)} of ${i.seats} places left</span><p>${esc(i.desc)}</p>
       <div class="row">${r?`<b>${r==='yes'?'You\'re going. We\'ll be in touch with details.':'You declined this one.'}</b><button class="btn small" type="button" data-act="rsvp" data-id="${i.id}" data-v="">Change</button>`:`<button class="btn solid small" type="button" data-act="rsvp" data-id="${i.id}" data-v="yes" ${taken>=i.seats?'disabled':''}>I'd love to come</button><button class="btn small" type="button" data-act="rsvp" data-id="${i.id}" data-v="no">Not this time</button>`}</div></div>`}).join('<div style="height:12px"></div>')
@@ -222,13 +213,11 @@ function viewHost(){const trips=D.trips.filter(t=>t.hosts.includes(me.id));
     const q=(k,lbl,hint)=>`<div class="q"><span class="ql" id="q-${k}">${lbl}</span><p class="hint">${hint}</p><div class="starpick" role="radiogroup" aria-labelledby="q-${k}">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${draft[k]===n}" aria-label="${n} of 5" class="${draft[k]>=n?'on':''}" data-act="star" data-k="${k}" data-n="${n}">★</button>`).join('')}</div></div>`;
     return `<div class="panel" style="max-width:640px"><button class="btn small" type="button" data-act="back">← Back</button>
       <h3 style="margin-top:16px">Rate ${esc(t.name)}</h3><p class="muted" style="margin-bottom:18px">${esc(trip.title)} · ${esc(trip.dates)}</p>
-      ${q('respect','Respect for customs','Did they follow the rules of your home, kitchen and shrine?')}
-      ${q('part','Took part','Did they join in and try, or only watch?')}
-      ${q('kind','Kindness to hosts','Were they warm and considerate with your family?')}
+      ${q('stars','Your rating','How would you rate this traveller, from 1 to 5?')}
       <div class="q"><label for="note">Anything else? (optional)</label><textarea id="note" rows="2">${esc(draft.note||'')}</textarea></div>
       <div class="q"><label class="check"><input type="checkbox" id="coordChk" ${draft.coordOn?'checked':''}> A coordinator is entering this on the host's behalf</label>
         <input type="text" id="coordName" placeholder="Coordinator's name" value="${esc(draft.coord||'')}" style="margin-top:8px;${draft.coordOn?'':'display:none'}"></div>
-      <button class="btn solid" type="button" data-act="submit" ${draft.respect&&draft.part&&draft.kind?'':'disabled'}>Send rating</button></div>`;}
+      <button class="btn solid" type="button" data-act="submit" ${draft.stars?'':'disabled'}>Send rating</button></div>`;}
   return trips.map(trip=>`<div class="panel"><h3>${esc(trip.title)}</h3><p class="muted" style="margin-bottom:14px">${esc(trip.dates)} · Rate each guest who stayed with you or learned from you.</p>
     <ul class="list">${trip.travellers.map(tid=>{const t=U(tid),done=D.ratings.find(r=>r.trip===trip.id&&r.traveller===tid&&r.host===me.id);
       return `<li class="${done?'done':''}"><span><b>${esc(t.name)}</b><br><span class="muted">${esc(t.sub)}</span></span>${done?`<span class="stars" aria-label="Rated ${score(done).toFixed(1)} of 5">${starStr(score(done))} rated</span>`:`<button class="btn solid small" type="button" data-act="rate" data-trip="${trip.id}" data-id="${tid}">Rate</button>`}</li>`}).join('')}</ul></div>`).join('')||'<p class="empty">No journeys assigned to you yet.</p>';}
@@ -242,20 +231,20 @@ function viewAdmin(){const tabs=[['club','Club'],['ratings','Ratings'],['invites
     ${trav.map(u=>{const s=stats(u.id),st=status(u.id);return `<tr><td><b>${esc(u.name)}</b><br><span class="muted">${esc(u.sub)}</span></td><td>${s.n}</td><td>${s.n?`<span class="stars">${starStr(s.avg)}</span> ${s.avg.toFixed(2)}`:'–'}</td><td>${s.eligible?'Yes':'No'}</td><td>${badge(st)}</td><td>${st==='member'?`<button class="btn small" type="button" data-act="remove" data-id="${u.id}">Remove</button>`:st!=='pending'?`<button class="btn small" type="button" data-act="admit" data-id="${u.id}">Admit</button>`:''}</td></tr>`}).join('')}
     </tbody></table></div></div>`;}
   if(adminTab==='ratings'){const rs=[...D.ratings].sort((a,b)=>b.date.localeCompare(a.date));
-    h+=`<div class="panel"><h3>All ratings</h3><div class="tbl"><table><thead><tr><th>Date</th><th>Traveller</th><th>Rated by</th><th>Respect</th><th>Took part</th><th>Kindness</th><th>Note</th></tr></thead><tbody>
-    ${rs.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(U(r.traveller).name)}</td><td>${esc(U(r.host).name)}${r.coord?`<br><span class="muted">via ${esc(r.coord)}</span>`:''}</td><td>${r.respect}</td><td>${r.part}</td><td>${r.kind}</td><td>${esc(r.note)||'<span class="muted">–</span>'}</td></tr>`).join('')}
+    h+=`<div class="panel"><h3>All ratings</h3><div class="tbl"><table><thead><tr><th>Date</th><th>Traveller</th><th>Rated by</th><th>Rating</th><th>Note</th></tr></thead><tbody>
+    ${rs.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(U(r.traveller).name)}</td><td>${esc(U(r.host).name)}${r.coord?`<br><span class="muted">via ${esc(r.coord)}</span>`:''}</td><td><span class="stars">${starStr(r.stars)}</span></td><td>${esc(r.note)||'<span class="muted">–</span>'}</td></tr>`).join('')}
     </tbody></table></div></div>`;}
   if(adminTab==='invites'){h+=`<div class="grid2"><div class="panel"><h3>New invitation</h3>
-      <div class="q"><label for="iT">Journey</label><input type="text" id="iT" placeholder="Theyyam season opening night"></div>
-      <div class="q"><label for="iW">When</label><input type="text" id="iW" placeholder="Dec 2027"></div>
-      <div class="q"><label for="iP">Where</label><input type="text" id="iP" placeholder="North Malabar, Kerala"></div>
+      <div class="q"><label for="iT">Journey</label><input type="text" id="iT" placeholder="Name of the trip"></div>
+      <div class="q"><label for="iW">When</label><input type="text" id="iW" placeholder="Dates"></div>
+      <div class="q"><label for="iP">Where</label><input type="text" id="iP" placeholder="Place"></div>
       <div class="q"><label for="iS">Places</label><input type="number" id="iS" min="1" value="6"></div>
       <div class="q"><label for="iD">Description</label><textarea id="iD" rows="3"></textarea></div>
       <button class="btn solid" type="button" data-act="invite">Send to all members</button></div>
     <div class="panel"><h3>Sent invitations</h3>${D.invites.map(i=>{const yes=Object.entries(i.rsvp).filter(([,v])=>v==='yes').map(([k])=>U(k).name),no=Object.values(i.rsvp).filter(v=>v==='no').length;
       return `<div class="invite"><span class="meta">${esc(i.when)} · ${esc(i.place)}</span><h4>${esc(i.title)}</h4><p>${yes.length} of ${i.seats} places taken${yes.length?': '+yes.map(esc).join(', '):''}${no?` · ${no} declined`:''}</p></div>`}).join('<div style="height:12px"></div>')||'<p class="empty">None yet.</p>'}</div></div>`;}
   if(adminTab==='settings'){const S=D.settings;
-    h+=`<div class="panel" style="max-width:640px"><h3>Club rules</h3><p class="muted" style="margin-bottom:16px">The client hasn't decided yet whether highly rated travellers join automatically or are screened first. Both work here, so either can be chosen.</p>
+    h+=`<div class="panel" style="max-width:640px"><h3>Club rules</h3><p class="muted" style="margin-bottom:16px">Choose whether highly rated travellers join the club automatically or are screened first.</p>
       <div class="q"><span class="ql">How do travellers join?</span>
         <label class="check"><input type="radio" name="mode" value="auto" ${S.mode==='auto'?'checked':''}> Automatically, once they meet the bar below</label>
         <label class="check"><input type="radio" name="mode" value="screened" ${S.mode==='screened'?'checked':''}> Screened: eligible travellers wait for admin approval</label></div>
@@ -273,7 +262,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)re
   else if(a==='back'){rateFor=null;}
   else if(a==='star'){draft[b.dataset.k]=+b.dataset.n;draft.note=(document.getElementById('note')||{}).value||draft.note;}
   else if(a==='submit'){const coordOn=document.getElementById('coordChk').checked;const coord=coordOn?(document.getElementById('coordName').value.trim()||'Coordinator'):'';
-    D.ratings.push({id:'r'+Date.now(),trip:rateFor.trip,traveller:rateFor.traveller,host:me.id,respect:draft.respect,part:draft.part,kind:draft.kind,note:document.getElementById('note').value.trim(),coord,date:today()});
+    D.ratings.push({id:'r'+Date.now(),trip:rateFor.trip,traveller:rateFor.traveller,host:me.id,stars:draft.stars,note:document.getElementById('note').value.trim(),coord,date:today()});
     const n=U(rateFor.traveller).name;rateFor=null;draft={};save();toast(`Thank you. Your rating for ${n} was sent.`);}
   else if(a==='rsvp'){const i=D.invites.find(x=>x.id===id);if(b.dataset.v)i.rsvp[me.id]=b.dataset.v;else delete i.rsvp[me.id];save();}
   else if(a==='tab'){adminTab=b.dataset.k;}
