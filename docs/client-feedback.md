@@ -41,6 +41,9 @@ To confirm: in the prototype, travellers see their club status and how many host
 - Phone-number OTP or WhatsApp-link login for rural hosts, depending on the answer below.
 - Email/WhatsApp notifications for new invites.
 
+## Content rule
+All site copy comes only from the client's material: the feedback notes, the brand doc (target audience, "Depth Over Display" USP) and the Day 5 beta-trip notes. Earlier sample sections (departures board, six journeys, route map, packages and prices, stats, gallery, testimonials, passport, Hampi walkthrough, craft notes) were removed.
+
 ## Open points to confirm with the client
 - [ ] Is "Bodhirasa" the final brand name?
 - [ ] Should rated travellers join the club automatically, or be screened first? (The prototype supports both.)
@@ -48,5 +51,4 @@ To confirm: in the prototype, travellers see their club status and how many host
 - [ ] How will rural stakeholders submit ratings: their own login, a simple phone form, or a coordinator entering ratings for them? (The prototype supports self-entry and coordinator entry.)
 - [ ] One page of her notes starts mid-sentence. Please ask her for the full page.
 - [ ] Beta-trip photos, real itinerary details and price, people's names and consent.
-- [ ] Older homepage sections still hold sample content not from the client: the departures board, the six journeys and route map, packages and prices, the stats (10 travellers, 60%, 3 nights), gallery captions, testimonials, the Hampi "When you arrive" walkthrough and the craft notes.
 - [ ] Days 1–4 of the Wayanad trip, consent to name hosts (Thomas, Ganeshan, Soumya).

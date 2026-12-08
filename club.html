@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bodhirasa Traveller's Club</title>
-<meta name="description" content="Hosts rate their guests. Highly rated travellers join the Bodhirasa Traveller's Club and are invited to rare, seasonal journeys.">
+<meta name="description" content="Community members and stakeholders rate the travellers who visit them. Highly rated travellers join the Bodhirasa Traveller's Club and are invited to seasonal or one-time trips.">
 <link rel="icon" href="assets/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,7 +139,7 @@ textarea{resize:vertical}
 
 <script>
 (function(){
-const KEY='bdr-club-demo-v2';
+const KEY='bdr-club-demo-v3';
 const SEED=()=>({
   settings:{mode:'screened',minAvg:4.5,minRatings:2},
   users:[
@@ -147,11 +147,11 @@ const SEED=()=>({
     {id:'h1',role:'host',name:'Kalari teacher',sub:'Demo stakeholder · Wayanad'},
     {id:'h2',role:'host',name:'Kalari master',sub:'Demo stakeholder · Wayanad'},
     {id:'h3',role:'host',name:'Host family',sub:'Demo stakeholder · Wayanad'},
-    {id:'t1',role:'traveller',name:'Asha Menon',sub:'Bengaluru'},
-    {id:'t2',role:'traveller',name:'Rahul Nair',sub:'Dubai (NRI)'},
-    {id:'t3',role:'traveller',name:'Meera Iyer',sub:'Pune'},
-    {id:'t4',role:'traveller',name:'Sophie Laurent',sub:'Lyon, France'},
-    {id:'t5',role:'traveller',name:'Karthik R.',sub:'Chennai'}
+    {id:'t1',role:'traveller',name:'Traveller A',sub:'Demo traveller'},
+    {id:'t2',role:'traveller',name:'Traveller B',sub:'Demo traveller'},
+    {id:'t3',role:'traveller',name:'Traveller C',sub:'Demo traveller'},
+    {id:'t4',role:'traveller',name:'Traveller D',sub:'Demo traveller'},
+    {id:'t5',role:'traveller',name:'Traveller E',sub:'Demo traveller'}
   ],
   trips:[{id:'w1',title:'Wayanad (beta journey)',dates:'Demo trip',hosts:['h1','h2','h3'],travellers:['t1','t2','t3','t4','t5']}],
   ratings:[
