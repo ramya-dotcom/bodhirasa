@@ -315,6 +315,20 @@ footer{background:#060C14;color:var(--on-dark)}
 .lockup span{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--on-dark-soft)}
 .foot small{color:var(--on-dark-soft)}
 
+/* combined sections */
+#journeys .board-note{margin:12px 0 44px}
+#tNav{gap:6px;align-content:start}#tNav small{display:block;line-height:1.3}
+#tNav button{padding:8px 12px;border-radius:12px}
+#tNav .mono{display:none}
+#tNav b{font-size:.9rem}#tNav small{font-size:.72rem}
+@media (max-width:900px){#tNav{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scroll-snap-type:x mandatory}#tNav li{flex:0 0 auto;scroll-snap-align:start}#tNav button{white-space:nowrap}#tNav button:hover{transform:none}}
+.tabs{margin-top:-6px}
+.tpanel[hidden]{display:none!important}
+.tp-head{margin:8px 0 30px;max-width:62ch}
+.tp-head h3{font-size:clamp(1.7rem,3.2vw,2.5rem)}
+.tp-head p{color:var(--ink-soft);margin-top:10px}
+.routes .tp-head p{color:var(--on-dark-soft)}
+.way-head{margin-top:clamp(50px,7vw,90px)}
 /* reveal */
 .pending{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .pending.zoom{transform:scale(.95)}
@@ -815,33 +829,26 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
 
   
 
-  <section class="board-sec" id="departures">
-    <div class="wrap">
-      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-train"/></svg></span><span class="txt"><small>Central Station</small><b>Departures</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
-      <div class="sec-head reveal">
-        <div><h2>Now boarding: one journey, one invite.</h2></div>
-        <p>Pick a service to see the journey. Wayanad, by road from Bengaluru, with a kalari teacher's family. Jallikattu during Pongal, by invite for Traveller's Club members.</p>
-      </div>
-      <div class="board reveal zoom" id="board" role="table" aria-label="Departures board">
-        <div class="board-top"><span>BODHIRASA · DEPARTURES</span><span class="clock" id="clock">06:00</span></div>
-        <div class="brow head" role="row"><span>TIME</span><span>SERVICE</span><span>DESTINATION</span><span>TO</span><span>PF</span><span>STATUS</span></div>
-        <div id="boardRows"></div>
-      </div>
-      <p class="board-note">Times are illustrative. Dates to follow.</p>
-    </div>
-  </section>
 
   <div class="strip rail1" aria-hidden="true"><svg class="hills" style="bottom:40px" viewBox="0 0 1600 60" preserveAspectRatio="none"><path d="M0 60V38Q200 6 420 32T860 20T1250 34T1600 16V60Z" fill="#0F2A25"/></svg><svg class="pm" style="left:9%;bottom:36px;width:32px;height:60px"><use href="#palm" width="32" height="60"/></svg><svg class="pm" style="left:44%;bottom:36px;width:28px;height:54px"><use href="#palm" width="28" height="54"/></svg><svg class="pm" style="left:91%;bottom:36px;width:34px;height:64px"><use href="#palm" width="34" height="64"/></svg><svg class="pm" style="left:68%;bottom:36px;width:46px;height:56px"><use href="#gop" width="46" height="56"/></svg><div class="cat" style="bottom:20px"></div><div class="wire" style="bottom:72px"></div><div class="rail" style="bottom:22px"></div><div class="ballast"></div><span class="veh R trn2" style="--dur:40s;--del:-0s;--x:20;bottom:27px;z-index:2;color:#2E5FA8;--L:934"><span class="vf"><svg width="934" height="46"><use href="#rake10" width="934" height="46"/></svg></span></span><span class="veh R trn2" style="--dur:40s;--del:-20s;--x:70;bottom:27px;z-index:2;color:#8C2F28;--L:934"><span class="vf"><svg width="934" height="46"><use href="#rake10" width="934" height="46"/></svg></span></span></div>
+
 
   <div class="block b-kantha" aria-hidden="true"></div>
 
   <section id="ideology">
     <div class="wrap">
-      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-lounge"/></svg></span><span class="txt"><small>Lounge</small><b>The idea behind Bodhirasa</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
+      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-lounge"/></svg></span><span class="txt"><small>Lounge</small><b>Inside Bodhirasa</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
       <div class="sec-head reveal">
         <div><h2>Depth over display. Here, you don't watch. You take part.</h2></div>
         <p>What sets Bodhirasa apart is hands-on cultural immersion, not just curated sightseeing. Travellers don't just watch. They take part.</p>
       </div>
+      <div class="chips tabs reveal" role="tablist" aria-label="About Bodhirasa" id="aboutTabs">
+        <button class="chip" role="tab" aria-pressed="true" aria-selected="true" data-tab="idea">The idea</button>
+        <button class="chip" role="tab" aria-pressed="false" aria-selected="false" data-tab="handson">Hands on</button>
+        <button class="chip" role="tab" aria-pressed="false" aria-selected="false" data-tab="ethos">Our ethos</button>
+        <button class="chip" role="tab" aria-pressed="false" aria-selected="false" data-tab="audience">Who travels with us</button>
+      </div>
+      <div class="tpanel" role="tabpanel" id="idea">
       <div class="pillars">
         <article class="pillar reveal" style="--c:var(--blue)">
           <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M4 40 L18 20 L26 30 L34 16 L48 40 Z"/><path d="M14 40 q12 -6 24 0"/><circle cx="40" cy="10" r="4"/></svg>
@@ -865,16 +872,9 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
         <div class="stat reveal" style="--c:var(--green)"><div class="num"><span data-count="4">4</span></div><p>promises in our ethos: small groups, locals as teachers, respect for communities and comfort for guests.</p></div>
       </div>
       <p class="quote reveal" id="quote">Travellers don't just watch. <span class="hl">They take part.</span></p>
-    </div>
-  </section>
-
-  <section id="handson" class="hands-sec">
-    <div class="wrap">
-      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-gate"/></svg></span><span class="txt"><small>Workshop</small><b>Hands on</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
-      <div class="sec-head reveal">
-        <div><h2>Learn, watch and live the culture.</h2></div>
-        <p>First of its kind and hands on. You don't just watch these traditions. You take part in them.</p>
       </div>
+      <div class="tpanel" role="tabpanel" id="handson" hidden>
+      <div class="tp-head"><h3>Learn, watch and live the culture.</h3><p>First of its kind and hands on. You don't just watch these traditions. You take part in them.</p></div>
       <div class="hands">
         <article class="hand reveal" style="--c:var(--saffron)">
           <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 26h36c0 10-8 18-18 18S8 36 8 26Z"/><path d="M4 26h44"/><path d="M18 18c0-4 4-4 4-8M26 18c0-4 4-4 4-8M34 18c0-4 4-4 4-8"/></svg>
@@ -908,34 +908,18 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
         </article>
       </div>
       <p class="note">Some experiences are seasonal, like Jallikattu during Pongal.</p>
-    </div>
-  </section>
-
-  <div class="block b-kantha" aria-hidden="true"></div>
-
-  <section id="ethos" class="ethos-sec">
-    <div class="wrap">
-      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-lounge"/></svg></span><span class="txt"><small>House rules</small><b>Our ethos</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
-      <div class="sec-head reveal">
-        <div><h2>Guests of a community, never an audience for it.</h2></div>
-        <p>Four promises shape every journey, to the people who host us and to the people who travel with us.</p>
       </div>
+      <div class="tpanel" role="tabpanel" id="ethos" hidden>
+      <div class="tp-head"><h3>Guests of a community, never an audience for it.</h3><p>Four promises shape every journey, to the people who host us and to the people who travel with us.</p></div>
       <ol class="ethos">
         <li class="reveal"><span class="en">01</span><div><h3>Small groups</h3><p>Intimate group sizes, for personal, soulful experiences.</p></div></li>
         <li class="reveal"><span class="en">02</span><div><h3>Locals as teachers, not performers</h3><p>We collaborate ethically with locals, as teachers, not performers.</p></div></li>
         <li class="reveal"><span class="en">03</span><div><h3>Respect for communities</h3><p>We respect the communities who host us, and their customs, which change from one village to the next.</p></div></li>
         <li class="reveal"><span class="en">04</span><div><h3>Comfort for guests</h3><p>Your comfort matters to us. In Wayanad, a nearby resort overlooking the valley can also be used by travellers who aren't used to simpler amenities.</p></div></li>
       </ol>
-    </div>
-  </section>
-
-  <section id="audience" class="aud-sec">
-    <div class="wrap">
-      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-pass"/></svg></span><span class="txt"><small>Passenger list</small><b>Who travels with us</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
-      <div class="sec-head reveal">
-        <div><h2>For anyone who wants more than surface-level sightseeing.</h2></div>
-        <p>Bodhirasa is for travellers who want to take part in a culture, not just see it.</p>
       </div>
+      <div class="tpanel" role="tabpanel" id="audience" hidden>
+      <div class="tp-head"><h3>For anyone who wants more than surface-level sightseeing.</h3><p>Bodhirasa is for travellers who want to take part in a culture, not just see it.</p></div>
       <div class="aud">
         <article class="reveal"><small>Urban Indians</small><h3>Reconnect with your roots</h3><p>For urban Indians seeking to reconnect with their roots.</p></article>
         <article class="reveal"><small>NRIs</small><h3>Take a piece of heritage back</h3><p>Take back a piece of Indian heritage that is lost, unpopular and fading.</p></article>
@@ -943,8 +927,12 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
         <article class="reveal"><small>Young professionals</small><h3>Learn something new</h3><p>For young professionals who want to learn a skill, not just see the sights.</p></article>
         <article class="reveal"><small>Culture lovers, India &amp; abroad</small><h3>More than sightseeing</h3><p>For culture-loving travellers from India and abroad who want more than surface-level sightseeing.</p></article>
       </div>
+      </div>
     </div>
   </section>
+
+
+
 
 
   <div class="strip hwy" aria-hidden="true"><svg class="hills" viewBox="0 0 1600 60" preserveAspectRatio="none"><path d="M0 60V38Q200 6 420 32T860 20T1250 34T1600 16V60Z" fill="#0F2A25"/></svg><svg class="pm" style="left:6%;bottom:64px;width:30px;height:58px"><use href="#palm" width="30" height="58"/></svg><svg class="pm" style="left:27%;bottom:64px;width:26px;height:50px"><use href="#palm" width="26" height="50"/></svg><svg class="pm" style="left:62%;bottom:64px;width:32px;height:60px"><use href="#palm" width="32" height="60"/></svg><svg class="pm" style="left:74%;bottom:64px;width:44px;height:52px"><use href="#gop" width="44" height="52"/></svg><div class="cat" style="bottom:56px"></div><div class="wire" style="bottom:108px"></div><div class="rail" style="bottom:58px"></div><div class="verge"></div><div class="tarmac"></div><span class="veh R trn" style="--dur:34s;--del:-5.5s;--x:6;bottom:63px;z-index:1;--L:519;color:#2E5FA8"><span class="vf"><svg width="519" height="46"><use href="#rake5" width="519" height="46"/></svg></span></span><span class="veh R" style="--dur:22s;--del:-0.4s;--x:6;bottom:22px;z-index:2"><span class="vf"><svg width="108" height="49"><use href="#bus" width="108" height="49"/></svg></span></span><span class="veh R" style="--dur:34s;--del:-11.3s;--x:28;bottom:22px;z-index:2;color:#2E9E6B"><span class="vf"><svg width="54" height="44"><use href="#erick" width="54" height="44"/></svg></span></span><span class="veh R" style="--dur:15s;--del:-7.6s;--x:50;bottom:22px;z-index:2;color:#C0392B"><span class="vf"><svg width="48" height="42"><use href="#bike" width="48" height="42"/></svg></span></span><span class="veh R" style="--dur:30s;--del:-24.5s;--x:72;bottom:22px;z-index:2"><span class="vf"><svg width="54" height="43"><use href="#auto" width="54" height="43"/></svg></span></span><span class="veh L" style="--dur:26s;--del:-1.2s;--x:17;bottom:3px;z-index:3;color:#B8342A"><span class="vf"><svg width="120" height="51"><use href="#lorry" width="120" height="51"/></svg></span></span><span class="veh L" style="--dur:20s;--del:-5.1s;--x:39;bottom:3px;z-index:3;color:#1F6F8B"><span class="vf"><svg width="48" height="42"><use href="#scooter" width="48" height="42"/></svg></span></span><span class="veh L" style="--dur:18s;--del:-10.1s;--x:61;bottom:3px;z-index:3;color:#F2B632"><span class="vf"><svg width="76" height="39"><use href="#taxi" width="76" height="39"/></svg></span></span><span class="veh L" style="--dur:30s;--del:-22.6s;--x:83;bottom:3px;z-index:3"><span class="vf"><svg width="54" height="43"><use href="#auto" width="54" height="43"/></svg></span></span></div>
@@ -970,6 +958,21 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
         </div>
         <ol class="legs" id="legs"></ol>
       </div>
+      <div class="tp-head way-head" id="way"><h3>Day 5, from the morning lesson to the road home.</h3><p>The last day of our Wayanad beta journey.</p></div>
+      <div class="way">
+        <svg class="way-path" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+          <path class="base" d="M10 80 C120 10,200 10,210 80 S380 150,410 80 S580 10,610 80 S780 150,810 80 S950 20,990 60"/>
+          <path class="draw" id="wayDraw" d="M10 80 C120 10,200 10,210 80 S380 150,410 80 S580 10,610 80 S780 150,810 80 S950 20,990 60"/>
+        </svg>
+        <svg class="way-path" id="wayPlaneSvg" aria-hidden="true"><g id="wayPlane"><use href="#plane" x="-13" y="-10" width="26" height="20" fill="var(--brown)"/></g></svg>
+        <ol class="steps" id="steps">
+          <li class="step"><span class="dot">1</span><div class="day">Morning</div><h3>Kalari and yoga</h3><p>A final session, taught by your kalari teacher himself, with plenty of pauses for questions.</p></li>
+          <li class="step"><span class="dot">2</span><div class="day">Breakfast</div><h3>At the family table</h3><p>Breakfast at your teacher's home, cooked by his wife, then time to talk before packing up.</p></li>
+          <li class="step"><span class="dot">3</span><div class="day">Late morning</div><h3>Kalari massage</h3><p>A traditional kalari massage with warm oils, from a kalari master and his wife.</p></li>
+          <li class="step"><span class="dot">4</span><div class="day">Lunch</div><h3>Goodbyes</h3><p>One last lunch with the family, and time to say goodbye.</p></li>
+          <li class="step"><span class="dot">5</span><div class="day">Afternoon</div><h3>Head home</h3><p>The drive back through Nagarhole forest, dinner in Mysuru, and Bengaluru late at night.</p></li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -991,9 +994,15 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
       <svg class="flags" id="flags" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-term"/></svg></span><span class="txt"><small>Bus stand</small><b>Signature journeys</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
       <div class="sec-head reveal">
-        <div><h2>Wayanad first. Jallikattu for club members.</h2></div>
-        <p>We collaborate with locals as teachers, not performers. <a class="inline-link" href="experiences.html">Read the day-by-day itinerary &rarr;</a></p>
+        <div><h2>Now boarding: one journey, one invite.</h2></div>
+        <p>Pick a service on the board to see the journey. Wayanad, by road from Bengaluru, with a kalari teacher's family. Jallikattu during Pongal, by invite for Traveller's Club members. <a class="inline-link" href="experiences.html">Read the day-by-day itinerary &rarr;</a></p>
       </div>
+      <div class="board reveal zoom" id="board" role="table" aria-label="Departures board">
+        <div class="board-top"><span>BODHIRASA · DEPARTURES</span><span class="clock" id="clock">06:00</span></div>
+        <div class="brow head" role="row"><span>TIME</span><span>SERVICE</span><span>DESTINATION</span><span>TO</span><span>PF</span><span>STATUS</span></div>
+        <div id="boardRows"></div>
+      </div>
+      <p class="board-note">Times are illustrative. Dates to follow.</p>
       <div class="journeys" id="cards"></div>
     </div>
   </section>
@@ -1059,7 +1068,7 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
 
   <section id="stories" class="pass-sec"><div class="wrap">
     <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-lounge"/></svg></span><span class="txt"><small>Guest book</small><b>In their words</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
-    <div class="sec-head reveal"><div><h2>Travellers remember the kitchen table. So do hosts.</h2></div><p>Word for word, from a beta traveller's diary of the Wayanad journey.</p></div>
+    <div class="sec-head reveal"><div><h2>Travellers remember the kitchen table. So do hosts.</h2></div><p>Word for word, from a beta traveller's diary of the last day in Wayanad. Pick a moment, or let them play.</p></div>
     <div class="tstage reveal"><article class="tq" id="tq" aria-live="polite"><svg class="kolam static tk" id="tKolam" viewBox="-190 -190 380 380" aria-hidden="true"></svg><span class="tkind" id="tKind"></span><span class="qm" aria-hidden="true">&ldquo;</span><blockquote id="tText"></blockquote><div class="tby"><span class="mono" id="tMono"></span><div><b id="tName"></b><small id="tPlace"></small></div><span class="ttrip" id="tTrip"></span></div><div class="tprog"><i id="tBar"></i></div></article><ul class="tnav" id="tNav" role="tablist" aria-label="Choose a story"></ul></div>
     <p class="note">Quoted word for word from a beta traveller's trip diary.</p>
   </div></section>
@@ -1098,9 +1107,10 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
 <g transform="translate(600 0)"><rect x="-2" y="70" width="4" height="110" fill="#8d6a2a"/><path d="M-16,110 Q0,98 16,110Z" fill="#c99a3a"/><path d="M-12,140 Q0,128 12,140Z" fill="#c99a3a"/><path d="M-20,90 Q0,74 20,90Z" fill="#c99a3a"/><ellipse class="xp-flame" cx="0" cy="64" rx="4.5" ry="9" fill="#FFC857"/></g></svg></div>
 <div class="xev-note"><div><small>Martial art · Kalari</small><b>With a kalari teacher in Wayanad</b><p>Kalari and yoga sessions with your teacher, who shares some of kalari's techniques, including how to defend yourself using certain points on the body. He won't share everything: some of it isn't allowed by tradition, and some would be dangerous, both for him and for you.</p></div></div>
 
-  <div class="block b-ajrakh" aria-hidden="true"></div>
+  <div class="block b-ajrakh" aria-hidden="true" hidden></div>
 
-  <section class="pass-sec" id="passport">
+  <!-- Passport section hidden for now; remove `hidden` to bring it back -->
+  <section class="pass-sec" id="passport" hidden>
     <div class="wrap">
       <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-pass"/></svg></span><span class="txt"><small>Immigration</small><b>Your passport, filled</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
       <div class="sec-head reveal">
@@ -1136,29 +1146,6 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
 
   <div class="strip hwy" aria-hidden="true"><svg class="hills" viewBox="0 0 1600 60" preserveAspectRatio="none"><path d="M0 60V38Q200 6 420 32T860 20T1250 34T1600 16V60Z" fill="#0F2A25"/></svg><svg class="pm" style="left:27%;bottom:64px;width:26px;height:50px"><use href="#palm" width="26" height="50"/></svg><svg class="pm" style="left:62%;bottom:64px;width:32px;height:60px"><use href="#palm" width="32" height="60"/></svg><svg class="pm" style="left:90%;bottom:64px;width:28px;height:54px"><use href="#palm" width="28" height="54"/></svg><div class="cat" style="bottom:56px"></div><div class="wire" style="bottom:108px"></div><div class="rail" style="bottom:58px"></div><div class="verge"></div><div class="tarmac"></div><span class="veh R trn" style="--dur:38s;--del:-8.2s;--x:6;bottom:63px;z-index:1;--L:519;color:#8C2F28"><span class="vf"><svg width="519" height="46"><use href="#rake5" width="519" height="46"/></svg></span></span><span class="veh R" style="--dur:27s;--del:-0.2s;--x:6;bottom:22px;z-index:2;color:#2E7D5B"><span class="vf"><svg width="120" height="51"><use href="#lorry" width="120" height="51"/></svg></span></span><span class="veh R" style="--dur:18s;--del:-4.7s;--x:28;bottom:22px;z-index:2;color:#F3E7D3"><span class="vf"><svg width="76" height="39"><use href="#taxi" width="76" height="39"/></svg></span></span><span class="veh R" style="--dur:20s;--del:-11.1s;--x:50;bottom:22px;z-index:2;color:#C0392B"><span class="vf"><svg width="48" height="42"><use href="#scooter" width="48" height="42"/></svg></span></span><span class="veh R" style="--dur:34s;--del:-29.0s;--x:72;bottom:22px;z-index:2;color:#2A5CA8"><span class="vf"><svg width="54" height="44"><use href="#erick" width="54" height="44"/></svg></span></span><span class="veh L" style="--dur:22s;--del:-0.3s;--x:17;bottom:3px;z-index:3"><span class="vf"><svg width="108" height="49"><use href="#bus" width="108" height="49"/></svg></span></span><span class="veh L" style="--dur:15s;--del:-4.2s;--x:39;bottom:3px;z-index:3;color:#1F6F8B"><span class="vf"><svg width="48" height="42"><use href="#bike" width="48" height="42"/></svg></span></span><span class="veh L" style="--dur:30s;--del:-17.4s;--x:61;bottom:3px;z-index:3"><span class="vf"><svg width="54" height="43"><use href="#auto" width="54" height="43"/></svg></span></span><span class="veh L" style="--dur:14s;--del:-12.2s;--x:83;bottom:3px;z-index:3;color:#F2B632"><span class="vf"><svg width="48" height="42"><use href="#bike" width="48" height="42"/></svg></span></span></div>
 
-  <section class="way-sec" id="way">
-    <div class="wrap">
-      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-arr"/></svg></span><span class="txt"><small>Arrivals</small><b>When you arrive</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
-      <div class="sec-head reveal">
-        <div><h2>From the arrivals hall to a seat at the family table.</h2></div>
-        <p>Here is the last day of our Wayanad beta journey, from the morning lesson to the road home.</p>
-      </div>
-      <div class="way">
-        <svg class="way-path" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-          <path class="base" d="M10 80 C120 10,200 10,210 80 S380 150,410 80 S580 10,610 80 S780 150,810 80 S950 20,990 60"/>
-          <path class="draw" id="wayDraw" d="M10 80 C120 10,200 10,210 80 S380 150,410 80 S580 10,610 80 S780 150,810 80 S950 20,990 60"/>
-        </svg>
-        <svg class="way-path" id="wayPlaneSvg" aria-hidden="true"><g id="wayPlane"><use href="#plane" x="-13" y="-10" width="26" height="20" fill="var(--brown)"/></g></svg>
-        <ol class="steps" id="steps">
-          <li class="step"><span class="dot">1</span><div class="day">Morning</div><h3>Kalari and yoga</h3><p>A final session, taught by your kalari teacher himself, with plenty of pauses for questions.</p></li>
-          <li class="step"><span class="dot">2</span><div class="day">Breakfast</div><h3>At the family table</h3><p>Breakfast at your teacher's home, cooked by his wife, then time to talk before packing up.</p></li>
-          <li class="step"><span class="dot">3</span><div class="day">Late morning</div><h3>Kalari massage</h3><p>A traditional kalari massage with warm oils, from a kalari master and his wife.</p></li>
-          <li class="step"><span class="dot">4</span><div class="day">Lunch</div><h3>Goodbyes</h3><p>One last lunch with the family, and time to say goodbye.</p></li>
-          <li class="step"><span class="dot">5</span><div class="day">Afternoon</div><h3>Head home</h3><p>The drive back through Nagarhole forest, dinner in Mysuru, and Bengaluru late at night.</p></li>
-        </ol>
-      </div>
-    </div>
-  </section>
 
   
 
@@ -1545,15 +1532,23 @@ $('gal').addEventListener('click',e=>{const f=e.target.closest('.gi[data-s]');if
   const lb=document.createElement('div');lb.className='gal-lb';lb.innerHTML='<button aria-label="Close">×</button><canvas width="1200" height="720"></canvas><p><b>'+c+'</b> · '+m+'</p>';
   const cl=()=>{lb.remove();removeEventListener('keydown',kd)},kd=ev=>{if(ev.key==='Escape')cl();};lb.addEventListener('click',cl);addEventListener('keydown',kd);
   document.body.appendChild(lb);const cv=lb.querySelector('canvas');scenes[f.dataset.s](cv.getContext('2d'),1200,720);});
-const T=[['Beta traveller','Trip diary','Wayanad · Beta journey','Over five days, we\u2019d formed a bond with the people there, especially the kids and like I mentioned before, everyone was welcoming and wonderful.'],
-['Beta traveller','Trip diary · on the kalari massage','Wayanad · Beta journey','It lasted an hour and twenty minutes, and I don\u2019t think I\u2019ve ever felt my body relax that deeply before.'],
-['Beta traveller','Trip diary · on the kalari massage','Wayanad · Beta journey','Overall, 10/10 and the best massage I\u2019ve ever gotten!']];
+const T=[["The last kalari session", "Day 5 · morning", "Wayanad · Beta journey", "Nevertheless, it was amazing to see how practicing a certain art could change your body and perspective in many many ways."],
+["The resort over the valley", "Day 5 · morning", "Wayanad · Beta journey", "It must’ve been a 3 or 4-star place and it overlooked a valley which was so calming and peaceful. The view was just magnificent."],
+["The narrow bridge", "Day 5 · our teacher at the wheel", "Wayanad · Beta journey", "He zipped across it in a matter of seconds, confidently and effortlessly. We were stunned."],
+["The kalari massage", "Day 5 · late morning", "Wayanad · Beta journey", "It lasted an hour and twenty minutes, and I don’t think I’ve ever felt my body relax that deeply before."],
+["The kalari massage", "Day 5 · late morning", "Wayanad · Beta journey", "She used warm oils and strong, practiced hands and took extra care to ensure I wasn’t in pain. Overall, 10/10 and the best massage I’ve ever gotten!"],
+["Breakfast at our teacher’s home", "Day 5 · breakfast", "Wayanad · Beta journey", "It was only upon speaking to her that I realised that not only was she a dedicated housewife, taking care of everyone, but also a government employee who went to work everyday once we were done. The respect only increased further."],
+["Goodbyes", "Day 5 · last lunch", "Wayanad · Beta journey", "Over five days, we’d formed a bond with the people there, especially the kids and like I mentioned before, everyone was welcoming and wonderful. We said our goodbyes, got into our car and promised to visit again."],
+["Nagarhole forest", "Day 5 · the drive home", "Wayanad · Beta journey", "The drive back took us through Nagarhole forest, and this time the wildlife really showed up. We saw deer, many bison (one of which blocked our path and made us pause nervously), many monkeys, and several birds. It was better than Bandipur, hands down and would highly recommend going through it."],
+["Nagarhole forest", "Day 5 · the drive home", "Wayanad · Beta journey", "It was a protected forest as well as I loved seeing forest officials ensure that everyone passing through would not disturb the wildlife or dirty it, measures which were definitely fruitful as could be seen within the forest."],
+["Dinner in Mysuru", "Day 5 · evening", "Wayanad · Beta journey", "We stopped in Mysore for dinner at Gufha, a cave-themed restaurant with dim lighting and amazing ambience. We had a wonderful meal before we officially reached Bangalore."],
+["Home", "Day 5 · late night", "Wayanad · Beta journey", "It was almost 3:30 AM by the time we reached home and the trip was officially over :("]];
 $('tKolam').innerHTML=kolam(4,36,1);
 $('tNav').innerHTML=T.map((t,k)=>`<li><button class="${t[4]?'isHost':''}" role="tab" aria-selected="false" data-k="${k}"><span class="mono">${t[0][0]}</span><span><b>${t[0]}</b><small>${t[1]}</small></span></button></li>`).join('');
 let tc=-1,tt;const tq=$('tq');
 function showT(i,first){tc=i;clearTimeout(tt);const t=T[i];
-  const put=()=>{tq.classList.toggle('host',!!t[4]);$('tKind').textContent=t[4]?'Host family voice':'Beta traveller';$('tText').textContent=t[3];$('tMono').textContent=t[0][0];$('tName').textContent=t[0];$('tPlace').textContent=t[1];$('tTrip').textContent=t[2];
-    $('tNav').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+  const put=()=>{tq.classList.toggle('host',!!t[4]);$('tKind').textContent=t[4]?'Host family voice':'From a beta traveller’s diary';$('tText').textContent=t[3];$('tMono').textContent=t[0][0];$('tName').textContent=t[0];$('tPlace').textContent=t[1];$('tTrip').textContent=t[2];
+    $('tNav').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));{const n=$('tNav'),sb=n.children[i];if(sb&&n.scrollWidth>n.clientWidth)n.scrollTo({left:sb.getBoundingClientRect().left-n.getBoundingClientRect().left+n.scrollLeft-8,behavior:'smooth'});}
     const bar=$('tBar');bar.classList.remove('go');void bar.offsetWidth;if(!reduce)bar.classList.add('go');tq.classList.remove('swap');};
   if(first||reduce){put();}else{tq.classList.add('swap');setTimeout(put,320);}
   if(!reduce)tt=setTimeout(()=>showT((i+1)%T.length),8300);}
@@ -1661,6 +1656,17 @@ const wayPlane=$('wayPlane'),way=document.querySelector('.way'),steps=[...docume
 function wayProgress(p){draw.style.strokeDashoffset=WL*(1-p);const r=waySvg.getBoundingClientRect();if(!r.width)return;const sx=r.width/1000,sy=r.height/120;
   const l=Math.max(1,p*WL),a=draw.getPointAtLength(l-1),b=draw.getPointAtLength(Math.min(WL,l+1));wps.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
   wayPlane.setAttribute('transform',`translate(${b.x*sx} ${b.y*sy}) rotate(${Math.atan2((b.y-a.y)*sy,(b.x-a.x)*sx)*180/Math.PI})`);wayPlane.style.opacity=p>.01?1:0;}
+
+/* ---------- about tabs ---------- */
+const tabBar=$('aboutTabs');
+function openTab(id,scroll){const b=tabBar.querySelector(`[data-tab="${id}"]`);if(!b)return false;
+  tabBar.querySelectorAll('.chip').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.setAttribute('aria-selected',on);$(x.dataset.tab).hidden=!on;});
+  $(id).querySelectorAll('.reveal').forEach(el=>el.classList.add('shown'));
+  if(scroll)$('ideology').scrollIntoView({behavior:reduce?'auto':'smooth'});return true;}
+tabBar.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)openTab(b.dataset.tab);});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
+  if(tabBar.querySelector(`[data-tab="${id}"]`)){e.preventDefault();openTab(id,true);history.replaceState(null,'','#'+id);}});
+if(location.hash&&openTab(location.hash.slice(1)))setTimeout(()=>$('ideology').scrollIntoView(),50);
 
 /* ---------- reveal + stamps ---------- */
 if(!reduce&&'IntersectionObserver' in window){

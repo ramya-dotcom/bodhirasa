@@ -44,12 +44,12 @@ To confirm: in the prototype, travellers see their club status and how many host
 ## Content rule
 All site copy comes only from the client's material: the feedback notes, the brand doc (target audience, "Depth Over Display" USP) and the Day 5 beta-trip notes. Testimonials are quoted word for word from the trip diary.
 
-The homepage keeps its original design and every section (departures board, route map, journeys, packages, gallery, guest book, passport, arrivals walkthrough, boarding pass). Only the content inside them changed:
+The homepage keeps its original design. To shorten it, related sections are combined: The idea + Hands on + Our ethos + Who travels with us are tabs in one section; the departures board sits inside Signature journeys; the Day 5 walkthrough sits under the route map. Content:
 - Departures board and journey cards: Wayanad (beta journey) and Jallikattu during Pongal (club invite).
 - Route map: Bengaluru → Wayanad → Nagarhole → Mysuru → Bengaluru.
 - Packages: Wayanad, Jallikattu (members only), Hands on. Prices and dates "on request".
-- Guest book: three verbatim diary quotes.
-- Passport stamps: Wayanad, Jallikattu, Nagarhole, Theyyam, Mysuru, Bengaluru.
+- Guest book: eleven verbatim passages from the Day 5 diary. Passages that name people are left out until they consent.
+- Passport section: hidden for now (code kept; remove `hidden` on `#passport` to restore).
 - Arrivals walkthrough: Day 5 of the Wayanad journey.
 - Hero: Night / Sunrise / Sunset toggle.
 
