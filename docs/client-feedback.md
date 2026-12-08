@@ -42,7 +42,18 @@ To confirm: in the prototype, travellers see their club status and how many host
 - Email/WhatsApp notifications for new invites.
 
 ## Content rule
-All site copy comes only from the client's material: the feedback notes, the brand doc (target audience, "Depth Over Display" USP) and the Day 5 beta-trip notes. Earlier sample sections (departures board, six journeys, route map, packages and prices, stats, gallery, testimonials, passport, Hampi walkthrough, craft notes) were removed.
+All site copy comes only from the client's material: the feedback notes, the brand doc (target audience, "Depth Over Display" USP) and the Day 5 beta-trip notes. Testimonials are quoted word for word from the trip diary.
+
+The homepage keeps its original design and every section (departures board, route map, journeys, packages, gallery, guest book, passport, arrivals walkthrough, boarding pass). Only the content inside them changed:
+- Departures board and journey cards: Wayanad (beta journey) and Jallikattu during Pongal (club invite).
+- Route map: Bengaluru → Wayanad → Nagarhole → Mysuru → Bengaluru.
+- Packages: Wayanad, Jallikattu (members only), Hands on. Prices and dates "on request".
+- Guest book: three verbatim diary quotes.
+- Passport stamps: Wayanad, Jallikattu, Nagarhole, Theyyam, Mysuru, Bengaluru.
+- Arrivals walkthrough: Day 5 of the Wayanad journey.
+- Hero: Night / Sunrise / Sunset toggle.
+
+Not yet reviewed by the client (left as is on request): illustrations, including gallery captions and filter chips, and the section headings.
 
 ## Open points to confirm with the client
 - [ ] Is "Bodhirasa" the final brand name?

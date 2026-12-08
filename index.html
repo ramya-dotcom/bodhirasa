@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Bodhirasa</title>
-<meta name="description" content="Bodhirasa: immersive, hands-on cultural travel. Depth over display.">
+<meta name="description" content="Bodhirasa: immersive, hands-on cultural travel in South India. Depth over display.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=B612+Mono:wght@400;700&family=Noto+Serif+Tamil:wght@500;600&family=Noto+Serif+Malayalam:wght@500&family=Noto+Serif+Kannada:wght@500&family=Noto+Serif+Telugu:wght@500&display=swap">
@@ -20,7 +20,7 @@
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:17.5px;line-height:1.65;overflow-x:hidden}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.02;margin:0;text-wrap:balance}
 p{margin:0}
@@ -658,6 +658,14 @@ footer{background:#060C14;color:var(--on-dark)}
 /* client feedback, Dec 2026: hero kicker, hands-on, ethos, audience, club */
 .hero-kicker{margin-top:18px;font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--saffron);text-shadow:0 0 18px var(--ground)}
 .hero-kicker + .lede{margin-top:8px}
+.sky-toggle{position:absolute;z-index:3;right:clamp(16px,4vw,40px);bottom:clamp(16px,3vw,28px);display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(6,12,20,.55);border:1px solid rgba(243,231,211,.18);backdrop-filter:blur(8px)}
+.sky-toggle button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:500 .68rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:9px 13px;cursor:pointer;transition:background .3s,color .3s}
+.sky-toggle button:hover{background:rgba(243,231,211,.12)}
+.sky-toggle button[aria-pressed="true"]{background:var(--ink);color:#0C1726}
+.sky-toggle svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sky-toggle button[data-mode="night"] svg{fill:currentColor;stroke:none}
+.hero-fade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .9s ease;z-index:1}
+@media (max-width:640px){.sky-toggle{left:16px;right:16px;justify-content:center}.sky-toggle button{flex:1;justify-content:center;padding:9px 8px}}
 .inline-link{color:var(--saffron);text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap}
 .hands-sec{background:radial-gradient(50% 60% at 0% 20%,rgba(116,35,30,.22),transparent 70%),var(--sand)}
 .hands{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,26px)}
@@ -690,20 +698,6 @@ footer{background:#060C14;color:var(--on-dark)}
 @media (max-width:1000px){.hands{grid-template-columns:repeat(2,1fr)}.aud{grid-template-columns:repeat(2,1fr)}.aud article,.aud article:nth-child(4){grid-column:auto}}
 @media (max-width:900px){.ethos,.club-in{grid-template-columns:1fr}}
 @media (max-width:640px){.hands,.aud{grid-template-columns:1fr}.ethos li{grid-template-columns:1fr;gap:4px}}
-.exp-sec{background:radial-gradient(50% 60% at 100% 20%,rgba(116,35,30,.22),transparent 70%),var(--sand)}
-.exp-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.exp-list li{background:var(--card);border-radius:14px;padding:16px 18px 16px 40px;position:relative}
-.exp-list li::before{content:"";position:absolute;left:16px;top:1.3em;width:8px;height:8px;background:var(--saffron);transform:rotate(45deg)}
-.exp-q{margin:36px 0 0;font-family:var(--display);font-style:italic;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.25;max-width:34ch}
-.exp-q cite{display:block;margin-top:10px;font:italic .85rem var(--body);color:var(--ink-soft)}
-.enq{background:var(--card);border-radius:22px;padding:clamp(20px,3vw,32px);box-shadow:var(--shadow);max-width:860px}
-.enq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.enq .fld.all{grid-column:1/-1}
-.enq label{display:block;font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
-.enq input,.enq select,.enq textarea{width:100%;background:var(--ground);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:.97rem}
-.enq-foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-top:20px}
-.aud article h3{font-size:1.7rem}
-@media (max-width:900px){.enq-grid{grid-template-columns:1fr}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -748,6 +742,7 @@ footer{background:#060C14;color:var(--on-dark)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="xp2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f3320"/><stop offset=".45" stop-color="#C4502F"/><stop offset="1" stop-color="#7a2a1a"/></linearGradient></defs></svg>
 <div class="loader" id="loader" aria-hidden="true">
   <div class="ld-mark"><svg class="kolam" id="ldKolam" viewBox="-135 -135 270 270"></svg><div class="ld-disc"><img data-em alt=""></div></div>
+  <div class="ld-greet" lang="ta">வணக்கம்</div>
   <div class="ld-word">BODHIRASA</div>
   <div class="ld-tag">Depth over display</div>
   <div class="ld-lane"><svg viewBox="0 0 50 40"><use href="#auto"/></svg></div>
@@ -788,10 +783,10 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
       <span class="emblem"><img data-em alt=""></span>
       <span class="wordmark">Bodhirasa</span>
     </a>
-    <ul class="links" id="links"><li><a href="#handson">Hands on</a></li><li><a href="#ethos">Our ethos</a></li><li><a href="#audience">Who it&rsquo;s for</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="club.html">Traveller's Club</a></li></ul>
+    <ul class="links" id="links"><li><a href="#handson">Hands on</a></li><li><a href="#ethos">Our ethos</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="#journeys">Journeys</a></li><li><a href="#stories">Stories</a></li><li><a href="club.html">Traveller's Club</a></li></ul>
     <div style="display:flex;gap:10px">
       <button class="btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
-      <a class="btn solid" href="#checkin">Enquire <svg class="ico"><use href="#kmini"/></svg></a>
+      <a class="btn solid" href="#checkin">Check in <svg class="ico"><use href="#kmini"/></svg></a>
     </div>
   </div>
 </header>
@@ -800,7 +795,7 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
   <section class="hero">
         <canvas id="heroCanvas" aria-hidden="true"></canvas>
     <div class="wrap hero-copy">
-      <p class="label fade-in" style="animation-delay:.1s">Immersive cultural travel</p>
+      <p class="label fade-in" style="animation-delay:.1s"><span class="ta" lang="ta">வணக்கம்</span> · Immersive cultural travel</p>
       <h1 aria-label="Depth over display."><span data-split>Depth</span> <span data-split>over</span><br> <em data-split>display.</em></h1>
       <p class="hero-kicker fade-in" style="animation-delay:1s">First of its kind. Hands on.</p>
       <p class="lede fade-in" style="animation-delay:1.1s">Learn, watch and live the culture. Take back a piece of Indian heritage that is lost, unpopular and fading.</p>
@@ -809,9 +804,34 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
         <a class="btn" href="#handson">What you'll do</a>
       </div>
     </div>
+    <div class="sky-toggle" role="group" aria-label="Hero scene">
+      <button type="button" data-mode="night" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>Night</button>
+      <button type="button" data-mode="sunrise" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5M9.5 6.5 12 4l2.5 2.5M4.5 11.5l1.6 1.2M19.5 11.5l-1.6 1.2"/></svg>Sunrise</button>
+      <button type="button" data-mode="sunset" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 9V4M9.5 6.5 12 9l2.5-2.5M4.5 11.5l1.6 1.2M19.5 11.5l-1.6 1.2"/></svg>Sunset</button>
+    </div>
   </section>
 
   <div class="marquee" aria-hidden="true"><div class="track" id="marq"></div></div>
+
+  
+
+  <section class="board-sec" id="departures">
+    <div class="wrap">
+      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-train"/></svg></span><span class="txt"><small>Central Station</small><b>Departures</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
+      <div class="sec-head reveal">
+        <div><h2>Now boarding: one journey, one invite.</h2></div>
+        <p>Pick a service to see the journey. Wayanad, by road from Bengaluru, with a kalari teacher's family. Jallikattu during Pongal, by invite for Traveller's Club members.</p>
+      </div>
+      <div class="board reveal zoom" id="board" role="table" aria-label="Departures board">
+        <div class="board-top"><span>BODHIRASA · DEPARTURES</span><span class="clock" id="clock">06:00</span></div>
+        <div class="brow head" role="row"><span>TIME</span><span>SERVICE</span><span>DESTINATION</span><span>TO</span><span>PF</span><span>STATUS</span></div>
+        <div id="boardRows"></div>
+      </div>
+      <p class="board-note">Times are illustrative. Dates to follow.</p>
+    </div>
+  </section>
+
+  <div class="strip rail1" aria-hidden="true"><svg class="hills" style="bottom:40px" viewBox="0 0 1600 60" preserveAspectRatio="none"><path d="M0 60V38Q200 6 420 32T860 20T1250 34T1600 16V60Z" fill="#0F2A25"/></svg><svg class="pm" style="left:9%;bottom:36px;width:32px;height:60px"><use href="#palm" width="32" height="60"/></svg><svg class="pm" style="left:44%;bottom:36px;width:28px;height:54px"><use href="#palm" width="28" height="54"/></svg><svg class="pm" style="left:91%;bottom:36px;width:34px;height:64px"><use href="#palm" width="34" height="64"/></svg><svg class="pm" style="left:68%;bottom:36px;width:46px;height:56px"><use href="#gop" width="46" height="56"/></svg><div class="cat" style="bottom:20px"></div><div class="wire" style="bottom:72px"></div><div class="rail" style="bottom:22px"></div><div class="ballast"></div><span class="veh R trn2" style="--dur:40s;--del:-0s;--x:20;bottom:27px;z-index:2;color:#2E5FA8;--L:934"><span class="vf"><svg width="934" height="46"><use href="#rake10" width="934" height="46"/></svg></span></span><span class="veh R trn2" style="--dur:40s;--del:-20s;--x:70;bottom:27px;z-index:2;color:#8C2F28;--L:934"><span class="vf"><svg width="934" height="46"><use href="#rake10" width="934" height="46"/></svg></span></span></div>
 
   <div class="block b-kantha" aria-hidden="true"></div>
 
@@ -838,6 +858,11 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
           <h3>Live it slowly</h3>
           <p>A slow, sensory, earthy feel that brings together nature, spirit and culture.</p>
         </article>
+      </div>
+      <div class="stats">
+        <div class="stat reveal" style="--c:var(--blue)"><div class="num"><span data-count="5">5</span></div><p>days with a kalari teacher's family in Wayanad, on our first beta journey.</p></div>
+        <div class="stat reveal" style="--c:var(--clay)"><div class="num"><span data-count="6">6</span></div><p>hands-on experiences, from ritual cooking and pottery to Kalari, archery, Theyyam and Jallikattu.</p></div>
+        <div class="stat reveal" style="--c:var(--green)"><div class="num"><span data-count="4">4</span></div><p>promises in our ethos: small groups, locals as teachers, respect for communities and comfort for guests.</p></div>
       </div>
       <p class="quote reveal" id="quote">Travellers don't just watch. <span class="hl">They take part.</span></p>
     </div>
@@ -886,6 +911,68 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
     </div>
   </section>
 
+  <div class="block b-kantha" aria-hidden="true"></div>
+
+  <section id="ethos" class="ethos-sec">
+    <div class="wrap">
+      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-lounge"/></svg></span><span class="txt"><small>House rules</small><b>Our ethos</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
+      <div class="sec-head reveal">
+        <div><h2>Guests of a community, never an audience for it.</h2></div>
+        <p>Four promises shape every journey, to the people who host us and to the people who travel with us.</p>
+      </div>
+      <ol class="ethos">
+        <li class="reveal"><span class="en">01</span><div><h3>Small groups</h3><p>Intimate group sizes, for personal, soulful experiences.</p></div></li>
+        <li class="reveal"><span class="en">02</span><div><h3>Locals as teachers, not performers</h3><p>We collaborate ethically with locals, as teachers, not performers.</p></div></li>
+        <li class="reveal"><span class="en">03</span><div><h3>Respect for communities</h3><p>We respect the communities who host us, and their customs, which change from one village to the next.</p></div></li>
+        <li class="reveal"><span class="en">04</span><div><h3>Comfort for guests</h3><p>Your comfort matters to us. In Wayanad, a nearby resort overlooking the valley can also be used by travellers who aren't used to simpler amenities.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="audience" class="aud-sec">
+    <div class="wrap">
+      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-pass"/></svg></span><span class="txt"><small>Passenger list</small><b>Who travels with us</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
+      <div class="sec-head reveal">
+        <div><h2>For anyone who wants more than surface-level sightseeing.</h2></div>
+        <p>Bodhirasa is for travellers who want to take part in a culture, not just see it.</p>
+      </div>
+      <div class="aud">
+        <article class="reveal"><small>Urban Indians</small><h3>Reconnect with your roots</h3><p>For urban Indians seeking to reconnect with their roots.</p></article>
+        <article class="reveal"><small>NRIs</small><h3>Take a piece of heritage back</h3><p>Take back a piece of Indian heritage that is lost, unpopular and fading.</p></article>
+        <article class="reveal"><small>Solo women travellers</small><h3>Travel on your own terms</h3><p>For women travelling solo, in small groups.</p></article>
+        <article class="reveal"><small>Young professionals</small><h3>Learn something new</h3><p>For young professionals who want to learn a skill, not just see the sights.</p></article>
+        <article class="reveal"><small>Culture lovers, India &amp; abroad</small><h3>More than sightseeing</h3><p>For culture-loving travellers from India and abroad who want more than surface-level sightseeing.</p></article>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="strip hwy" aria-hidden="true"><svg class="hills" viewBox="0 0 1600 60" preserveAspectRatio="none"><path d="M0 60V38Q200 6 420 32T860 20T1250 34T1600 16V60Z" fill="#0F2A25"/></svg><svg class="pm" style="left:6%;bottom:64px;width:30px;height:58px"><use href="#palm" width="30" height="58"/></svg><svg class="pm" style="left:27%;bottom:64px;width:26px;height:50px"><use href="#palm" width="26" height="50"/></svg><svg class="pm" style="left:62%;bottom:64px;width:32px;height:60px"><use href="#palm" width="32" height="60"/></svg><svg class="pm" style="left:74%;bottom:64px;width:44px;height:52px"><use href="#gop" width="44" height="52"/></svg><div class="cat" style="bottom:56px"></div><div class="wire" style="bottom:108px"></div><div class="rail" style="bottom:58px"></div><div class="verge"></div><div class="tarmac"></div><span class="veh R trn" style="--dur:34s;--del:-5.5s;--x:6;bottom:63px;z-index:1;--L:519;color:#2E5FA8"><span class="vf"><svg width="519" height="46"><use href="#rake5" width="519" height="46"/></svg></span></span><span class="veh R" style="--dur:22s;--del:-0.4s;--x:6;bottom:22px;z-index:2"><span class="vf"><svg width="108" height="49"><use href="#bus" width="108" height="49"/></svg></span></span><span class="veh R" style="--dur:34s;--del:-11.3s;--x:28;bottom:22px;z-index:2;color:#2E9E6B"><span class="vf"><svg width="54" height="44"><use href="#erick" width="54" height="44"/></svg></span></span><span class="veh R" style="--dur:15s;--del:-7.6s;--x:50;bottom:22px;z-index:2;color:#C0392B"><span class="vf"><svg width="48" height="42"><use href="#bike" width="48" height="42"/></svg></span></span><span class="veh R" style="--dur:30s;--del:-24.5s;--x:72;bottom:22px;z-index:2"><span class="vf"><svg width="54" height="43"><use href="#auto" width="54" height="43"/></svg></span></span><span class="veh L" style="--dur:26s;--del:-1.2s;--x:17;bottom:3px;z-index:3;color:#B8342A"><span class="vf"><svg width="120" height="51"><use href="#lorry" width="120" height="51"/></svg></span></span><span class="veh L" style="--dur:20s;--del:-5.1s;--x:39;bottom:3px;z-index:3;color:#1F6F8B"><span class="vf"><svg width="48" height="42"><use href="#scooter" width="48" height="42"/></svg></span></span><span class="veh L" style="--dur:18s;--del:-10.1s;--x:61;bottom:3px;z-index:3;color:#F2B632"><span class="vf"><svg width="76" height="39"><use href="#taxi" width="76" height="39"/></svg></span></span><span class="veh L" style="--dur:30s;--del:-22.6s;--x:83;bottom:3px;z-index:3"><span class="vf"><svg width="54" height="43"><use href="#auto" width="54" height="43"/></svg></span></span></div>
+
+  <div class="block b-ajrakh" aria-hidden="true"></div>
+
+  <section class="routes" id="routes">
+    <div class="wrap">
+      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-gate"/></svg></span><span class="txt"><small>Route map</small><b>Roads &amp; rails</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
+      <div class="sec-head reveal">
+        <div><h2>From Bengaluru to Wayanad, and home through the forest.</h2></div>
+        <p>By road from Bengaluru to Wayanad. On the way home, a drive through Nagarhole forest and dinner in Mysuru. Scroll to follow the route.</p>
+      </div>
+      <div class="map-grid">
+        <div class="map reveal zoom">
+          <svg viewBox="0 0 1000 900" id="mapSvg" role="img" aria-label="Route map: Bengaluru to Wayanad, then home through Nagarhole and Mysuru">
+            <path class="land" id="land"/><g class="grat" id="grat"></g>
+            <path class="route-base" id="routeBase"/>
+            <path class="route-live" id="routeLive"/>
+            <g id="pins"></g>
+            <g id="mapPlane"><use href="#plane" x="-18" y="-14" width="36" height="28" fill="#FBF3E4"/></g>
+          </svg>
+        </div>
+        <ol class="legs" id="legs"></ol>
+      </div>
+    </div>
+  </section>
+
   <div class="xev potts" id="potts" aria-hidden="true"><svg viewBox="0 0 1200 210" width="1200" height="210"><rect x="0" y="190" width="1200" height="20" fill="#2a170e"/><path d="M0,190H1200" stroke="#a24a2a" stroke-width="2"/>
 <g transform="translate(440 -20) translate(160 190) scale(1.3) translate(-160 -190)"><path d="M148,164 L172,164 L176,190 L144,190Z" fill="#3a2418"/>
 <ellipse cx="160" cy="158" rx="62" ry="12" fill="#6b4530"/>
@@ -897,62 +984,85 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
 <g class="xp-hand xp-hl"><ellipse cx="122" cy="128" rx="10" ry="14" fill="#C98B5E"/><path d="M110,140 q-10,10 -6,26" stroke="#C98B5E" stroke-width="8" fill="none" stroke-linecap="round"/></g>
 <g class="xp-hand xp-hr"><ellipse cx="198" cy="128" rx="10" ry="14" fill="#C98B5E"/><path d="M210,140 q10,10 6,26" stroke="#C98B5E" stroke-width="8" fill="none" stroke-linecap="round"/></g>
 </g><g class="pt" data-i="0"><path d="M354.6,190 C340.1,180.4 343.0,154.8 355.8,142.0 L360.4,126 L383.6,126 L388.2,142.0 C401.0,154.8 403.9,180.4 389.4,190 Z" fill="#B5452A"/><ellipse cx="372" cy="126" rx="11.6" ry="2.6" fill="#2a120a"/><path d="M347.6,163.1 l4.1,-6 l4.1,6 l4.1,-6 l4.1,6 l4.1,-6 l4.1,6 l4.1,-6 l4.1,6 l4.1,-6 l4.1,6 l4.1,-6 l4.1,6" stroke="#F3E7D3" stroke-width="1.8" fill="none"/><path d="M361.6,132.4 q-11.6,16.0 0,32.0" stroke="#ffffff" stroke-opacity=".22" stroke-width="3" fill="none"/></g><g class="pt" data-i="1"><path d="M810.6,190 C796.1,180.4 799.0,154.8 811.8,142.0 L816.4,126 L839.6,126 L844.2,142.0 C857.0,154.8 859.9,180.4 845.4,190 Z" fill="#8f3320"/><ellipse cx="828" cy="126" rx="11.6" ry="2.6" fill="#2a120a"/><circle cx="811.8" cy="163.1" r="1.9" fill="#F3E7D3"/><circle cx="819.9" cy="163.1" r="1.9" fill="#F3E7D3"/><circle cx="828.0" cy="163.1" r="1.9" fill="#F3E7D3"/><circle cx="836.1" cy="163.1" r="1.9" fill="#F3E7D3"/><circle cx="844.2" cy="163.1" r="1.9" fill="#F3E7D3"/><path d="M804.8,172.1 Q828.0,179.1 851.2,172.1" stroke="#E6A93A" stroke-width="1.6" fill="none"/><path d="M817.6,132.4 q-11.6,16.0 0,32.0" stroke="#ffffff" stroke-opacity=".22" stroke-width="3" fill="none"/></g><g class="pt" data-i="2"><path d="M297.4,190 C286.9,177.4 289.0,143.8 298.2,127.0 L301.6,106 L318.4,106 L321.8,127.0 C331.0,143.8 333.1,177.4 322.6,190 Z" fill="#2c2c34"/><ellipse cx="310" cy="106" rx="8.4" ry="2.6" fill="#2a120a"/><path d="M292.4,150.7 Q310.0,160.7 327.6,150.7" stroke="#E6A93A" stroke-width="2" fill="none"/><circle cx="299.1" cy="163.7" r="1.7" fill="#F3E7D3"/><circle cx="304.5" cy="163.7" r="1.7" fill="#F3E7D3"/><circle cx="310.0" cy="163.7" r="1.7" fill="#F3E7D3"/><circle cx="315.5" cy="163.7" r="1.7" fill="#F3E7D3"/><circle cx="320.9" cy="163.7" r="1.7" fill="#F3E7D3"/><path d="M302.4,114.4 q-8.4,21.0 0,42.0" stroke="#ffffff" stroke-opacity=".22" stroke-width="3" fill="none"/></g><g class="pt" data-i="3"><path d="M877.4,190 C866.9,177.4 869.0,143.8 878.2,127.0 L881.6,106 L898.4,106 L901.8,127.0 C911.0,143.8 913.1,177.4 902.6,190 Z" fill="#D29A8C"/><ellipse cx="890" cy="106" rx="8.4" ry="2.6" fill="#2a120a"/><path d="M873.2,154.7 C881.6,145.7 885.8,163.7 890.0,154.7 S902.6,145.7 906.8,154.7" stroke="#F3E7D3" stroke-width="1.8" fill="none"/><ellipse cx="877.4" cy="163.7" rx="4" ry="1.7" fill="#F3E7D3"/><ellipse cx="885.8" cy="163.7" rx="4" ry="1.7" fill="#F3E7D3"/><ellipse cx="894.2" cy="163.7" rx="4" ry="1.7" fill="#F3E7D3"/><ellipse cx="902.6" cy="163.7" rx="4" ry="1.7" fill="#F3E7D3"/><path d="M882.4,114.4 q-8.4,21.0 0,42.0" stroke="#ffffff" stroke-opacity=".22" stroke-width="3" fill="none"/></g><g class="pt" data-i="4"><path d="M233.2,190 C219.2,180.1 222.0,153.7 234.3,140.5 L238.8,124 L261.2,124 L265.7,140.5 C278.0,153.7 280.8,180.1 266.8,190 Z" fill="#2F7A66"/><ellipse cx="250" cy="124" rx="11.2" ry="2.6" fill="#2a120a"/><path d="M226.5,162.3 l3.9,-6 l3.9,6 l3.9,-6 l3.9,6 l3.9,-6 l3.9,6 l3.9,-6 l3.9,6 l3.9,-6 l3.9,6 l3.9,-6 l3.9,6" stroke="#F3E7D3" stroke-width="1.8" fill="none"/><path d="M239.9,130.6 q-11.2,16.5 0,33.0" stroke="#ffffff" stroke-opacity=".22" stroke-width="3" fill="none"/></g><g class="pt" data-i="5"><path d="M933.2,190 C919.2,180.1 922.0,153.7 934.3,140.5 L938.8,124 L961.2,124 L965.7,140.5 C978.0,153.7 980.8,180.1 966.8,190 Z" fill="#9A3B2E"/><ellipse cx="950" cy="124" rx="11.2" ry="2.6" fill="#2a120a"/><circle cx="934.3" cy="162.3" r="1.9" fill="#F3E7D3"/><circle cx="942.2" cy="162.3" r="1.9" fill="#F3E7D3"/><circle cx="950.0" cy="162.3" r="1.9" fill="#F3E7D3"/><circle cx="957.8" cy="162.3" r="1.9" fill="#F3E7D3"/><circle cx="965.7" cy="162.3" r="1.9" fill="#F3E7D3"/><path d="M927.6,171.3 Q950.0,178.3 972.4,171.3" stroke="#E6A93A" stroke-width="1.6" fill="none"/><path d="M939.9,130.6 q-11.2,16.5 0,33.0" stroke="#ffffff" stroke-opacity=".22" stroke-width="3" fill="none"/></g><g class="pt" data-i="6"><path d="M178.0,190 C168.0,182.5 170.0,162.5 178.8,152.5 L182.0,140 L198.0,140 L201.2,152.5 C210.0,162.5 212.0,182.5 202.0,190 Z" fill="#B5452A"/><ellipse cx="190" cy="140" rx="8.0" ry="2.6" fill="#2a120a"/><path d="M173.2,165.0 Q190.0,175.0 206.8,165.0" stroke="#E6A93A" stroke-width="2" fill="none"/><circle cx="179.6" cy="178.0" r="1.7" fill="#F3E7D3"/><circle cx="184.8" cy="178.0" r="1.7" fill="#F3E7D3"/><circle cx="190.0" cy="178.0" r="1.7" fill="#F3E7D3"/><circle cx="195.2" cy="178.0" r="1.7" fill="#F3E7D3"/><circle cx="200.4" cy="178.0" r="1.7" fill="#F3E7D3"/><path d="M182.8,145.0 q-8.0,12.5 0,25.0" stroke="#ffffff" stroke-opacity=".22" stroke-width="3" fill="none"/></g><g class="pt" data-i="7"><path d="M998.0,190 C988.0,182.5 990.0,162.5 998.8,152.5 L1002.0,140 L1018.0,140 L1021.2,152.5 C1030.0,162.5 1032.0,182.5 1022.0,190 Z" fill="#8f3320"/><ellipse cx="1010" cy="140" rx="8.0" ry="2.6" fill="#2a120a"/><path d="M994.0,169.0 C1002.0,160.0 1006.0,178.0 1010.0,169.0 S1022.0,160.0 1026.0,169.0" stroke="#F3E7D3" stroke-width="1.8" fill="none"/><ellipse cx="998.0" cy="178.0" rx="4" ry="1.7" fill="#F3E7D3"/><ellipse cx="1006.0" cy="178.0" rx="4" ry="1.7" fill="#F3E7D3"/><ellipse cx="1014.0" cy="178.0" rx="4" ry="1.7" fill="#F3E7D3"/><ellipse cx="1022.0" cy="178.0" rx="4" ry="1.7" fill="#F3E7D3"/><path d="M1002.8,145.0 q-8.0,12.5 0,25.0" stroke="#ffffff" stroke-opacity=".22" stroke-width="3" fill="none"/></g><g class="pt" data-i="8"><path d="M100.8,190 C84.8,178.9 88.0,149.3 102.1,134.5 L107.2,116 L132.8,116 L137.9,134.5 C152.0,149.3 155.2,178.9 139.2,190 Z" fill="#2c2c34"/><ellipse cx="120" cy="116" rx="12.8" ry="2.6" fill="#2a120a"/><path d="M93.1,158.9 l4.5,-6 l4.5,6 l4.5,-6 l4.5,6 l4.5,-6 l4.5,6 l4.5,-6 l4.5,6 l4.5,-6 l4.5,6 l4.5,-6 l4.5,6" stroke="#F3E7D3" stroke-width="1.8" fill="none"/><path d="M108.5,123.4 q-12.8,18.5 0,37.0" stroke="#ffffff" stroke-opacity=".22" stroke-width="3" fill="none"/></g><g class="pt" data-i="9"><path d="M1060.8,190 C1044.8,178.9 1048.0,149.3 1062.1,134.5 L1067.2,116 L1092.8,116 L1097.9,134.5 C1112.0,149.3 1115.2,178.9 1099.2,190 Z" fill="#D29A8C"/><ellipse cx="1080" cy="116" rx="12.8" ry="2.6" fill="#2a120a"/><circle cx="1062.1" cy="158.9" r="1.9" fill="#F3E7D3"/><circle cx="1071.0" cy="158.9" r="1.9" fill="#F3E7D3"/><circle cx="1080.0" cy="158.9" r="1.9" fill="#F3E7D3"/><circle cx="1089.0" cy="158.9" r="1.9" fill="#F3E7D3"/><circle cx="1097.9" cy="158.9" r="1.9" fill="#F3E7D3"/><path d="M1054.4,167.9 Q1080.0,174.9 1105.6,167.9" stroke="#E6A93A" stroke-width="1.6" fill="none"/><path d="M1068.5,123.4 q-12.8,18.5 0,37.0" stroke="#ffffff" stroke-opacity=".22" stroke-width="3" fill="none"/></g><g class="pt" data-i="10"><path d="M46.2,190 C34.7,181.3 37.0,158.1 47.1,146.5 L50.8,132 L69.2,132 L72.9,146.5 C83.0,158.1 85.3,181.3 73.8,190 Z" fill="#2F7A66"/><ellipse cx="60" cy="132" rx="9.2" ry="2.6" fill="#2a120a"/><path d="M40.7,161.6 Q60.0,171.6 79.3,161.6" stroke="#E6A93A" stroke-width="2" fill="none"/><circle cx="48.0" cy="174.6" r="1.7" fill="#F3E7D3"/><circle cx="54.0" cy="174.6" r="1.7" fill="#F3E7D3"/><circle cx="60.0" cy="174.6" r="1.7" fill="#F3E7D3"/><circle cx="66.0" cy="174.6" r="1.7" fill="#F3E7D3"/><circle cx="72.0" cy="174.6" r="1.7" fill="#F3E7D3"/><path d="M51.7,137.8 q-9.2,14.5 0,29.0" stroke="#ffffff" stroke-opacity=".22" stroke-width="3" fill="none"/></g><g class="pt" data-i="11"><path d="M1126.2,190 C1114.7,181.3 1117.0,158.1 1127.1,146.5 L1130.8,132 L1149.2,132 L1152.9,146.5 C1163.0,158.1 1165.3,181.3 1153.8,190 Z" fill="#9A3B2E"/><ellipse cx="1140" cy="132" rx="9.2" ry="2.6" fill="#2a120a"/><path d="M1121.6,165.6 C1130.8,156.6 1135.4,174.6 1140.0,165.6 S1153.8,156.6 1158.4,165.6" stroke="#F3E7D3" stroke-width="1.8" fill="none"/><ellipse cx="1126.2" cy="174.6" rx="4" ry="1.7" fill="#F3E7D3"/><ellipse cx="1135.4" cy="174.6" rx="4" ry="1.7" fill="#F3E7D3"/><ellipse cx="1144.6" cy="174.6" rx="4" ry="1.7" fill="#F3E7D3"/><ellipse cx="1153.8" cy="174.6" rx="4" ry="1.7" fill="#F3E7D3"/><path d="M1131.7,137.8 q-9.2,14.5 0,29.0" stroke="#ffffff" stroke-opacity=".22" stroke-width="3" fill="none"/></g></svg></div>
-<div class="xev-note"><div><small>Hands on · Pottery</small><b>Pottery</b><p>Learn traditional pottery with your own hands.</p></div></div>
+<div class="xev-note"><div><small>Hands on · Pottery</small><b>The potter's wheel</b><p>Learn traditional pottery with your own hands.</p></div></div>
 
-
-  <section id="ethos" class="ethos-sec">
+  <section id="journeys">
     <div class="wrap">
-      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-lounge"/></svg></span><span class="txt"><small>House rules</small><b>Our ethos</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
+      <svg class="flags" id="flags" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-term"/></svg></span><span class="txt"><small>Bus stand</small><b>Signature journeys</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
       <div class="sec-head reveal">
-        <div><h2>Our ethos</h2></div>
-        <p>Small groups, locals as teachers, respect for communities and comfort for guests.</p>
+        <div><h2>Wayanad first. Jallikattu for club members.</h2></div>
+        <p>We collaborate with locals as teachers, not performers. <a class="inline-link" href="experiences.html">Read the day-by-day itinerary &rarr;</a></p>
       </div>
-      <ol class="ethos">
-        <li class="reveal"><span class="en">01</span><div><h3>Small groups</h3><p>Intimate group sizes, for personal, soulful experiences.</p></div></li>
-        <li class="reveal"><span class="en">02</span><div><h3>Locals as teachers, not performers</h3><p>We collaborate ethically with locals, as teachers, not performers.</p></div></li>
-        <li class="reveal"><span class="en">03</span><div><h3>Respect for communities</h3><p>We respect the communities who host us, and their customs, which change from one village to the next.</p></div></li>
-        <li class="reveal"><span class="en">04</span><div><h3>Comfort for guests</h3><p>Your comfort matters to us. Travellers who'd like more amenities can choose a more comfortable stay nearby.</p></div></li>
-      </ol>
+      <div class="journeys" id="cards"></div>
     </div>
   </section>
 
-  <section id="audience" class="aud-sec">
-    <div class="wrap">
-      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-pass"/></svg></span><span class="txt"><small>Passenger list</small><b>Who travels with us</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
-      <div class="sec-head reveal">
-        <div><h2>For anyone who wants more than surface-level sightseeing.</h2></div>
-        <p>Urban Indians, NRIs, solo women travellers, young professionals and culture-loving travellers from India and abroad.</p>
-      </div>
-      <div class="aud">
-        <article class="reveal"><h3>Urban Indians</h3><p>Seeking reconnection with their roots.</p></article>
-        <article class="reveal"><h3>NRIs</h3><p>Take back a piece of Indian heritage that is lost, unpopular and fading.</p></article>
-        <article class="reveal"><h3>Solo women travellers</h3></article>
-        <article class="reveal"><h3>Young professionals</h3></article>
-        <article class="reveal"><h3>Culture-loving travellers</h3><p>From India and abroad.</p></article>
-      </div>
-    </div>
-  </section>
+  <div class="loom" id="loom" aria-hidden="true"><div class="lm-warp"></div><div class="lm-cloth" id="lmCloth"></div><div class="lm-shuttle" id="lmShuttle"><svg viewBox="0 0 60 16"><path d="M2,8 Q30,-4 58,8 Q30,20 2,8Z" fill="#E6A93A" stroke="#7a4a2a"/><circle cx="30" cy="8" r="2.2" fill="#7A1F2B"/></svg></div></div>
+<div class="xev-note"><div><small>Learn the skill</small><b>Traditional crafts</b><p>Skill-based learning, like martial arts, ritual cooking and traditional crafts.</p></div></div>
 
-  <div class="block b-ajrakh" aria-hidden="true"></div>
+  <div class="block b-mandana" aria-hidden="true"></div>
 
-  <section id="experiences" class="exp-sec">
-    <div class="wrap">
-      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-term"/></svg></span><span class="txt"><small>Beta journey</small><b>Experiences</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
-      <div class="sec-head reveal">
-        <div><h2>Wayanad: Kalari with a teacher's family</h2></div>
-        <p>Five days from Bengaluru with a kalari teacher and his family in Wayanad.</p>
-      </div>
-      <ul class="exp-list reveal">
-        <li>Kalari and yoga sessions with your kalari teacher</li>
-        <li>Kalari techniques, including self-defence</li>
-        <li>A traditional kalari oil massage</li>
-        <li>Home-cooked meals with your host family</li>
-        <li>The drive home through Nagarhole forest</li>
-      </ul>
-      <blockquote class="exp-q reveal">&ldquo;Over five days, we&rsquo;d formed a bond with the people there, especially the kids.&rdquo;<cite>From a beta traveller&rsquo;s trip diary</cite></blockquote>
-      <div class="ctas reveal"><a class="btn solid" href="experiences.html#wayanad">See the itinerary <svg class="ico"><use href="#kmini"/></svg></a></div>
+  <section id="packages"><div class="wrap">
+    <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-ticket"/></svg></span><span class="txt"><small>Fare chart</small><b>Our packages</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
+    <div class="sec-head reveal"><div><h2>Three ways in: a journey, an invite, a skill.</h2></div><p>Every journey is in a small group, with locals as teachers, not performers.</p></div>
+    <div class="pk-grid">
+      <article class="pk reveal"><header><span class="pk-k">5 days · beta journey</span><h3>Wayanad</h3><p>Kalari with a teacher's family, and the forest road home.</p></header>
+        <div class="pk-body"><div class="pk-price">Price<b>On request</b><small>send us an enquiry</small></div><div class="mrow"><p>By road from Bengaluru</p><div class="mst"><figure class="ms"><span class="top">WYD</span><i lang="ml">വയനാട്</i><b>Wayanad</b></figure><figure class="ms"><span class="top">NGH</span><i lang="kn">ನಾಗರಹೊಳೆ</i><b>Nagarhole</b></figure><figure class="ms"><span class="top">MYS</span><i lang="kn">ಮೈಸೂರು</i><b>Mysuru</b></figure></div></div>
+        <ul class="modes"><li>By road</li><li>Small group</li></ul>
+        <ul class="inc"><li><b>Learn</b> kalari and yoga sessions with your kalari teacher</li><li><b>Food</b> home-cooked meals with your host family</li><li><b>Massage</b> a traditional kalari massage from a kalari master and his wife</li><li><b>Forest</b> the drive home through Nagarhole</li><li><b>Dinner</b> in Mysuru on the way back</li><li><b>Comfort</b> a nearby resort overlooking the valley, if you prefer</li></ul>
+        <a class="btn" href="#checkin">Ask about Wayanad</a></div></article>
+      <article class="pk feat reveal"><header><span class="ribbon">Members only</span><span class="pk-k">Pongal · dates to follow</span><h3>Jallikattu</h3><p>Help get ready for Jallikattu during Pongal.</p></header>
+        <div class="pk-body"><div class="pk-price">By<b>Invite</b><small>Bodhirasa Traveller's Club</small></div><div class="mrow"><p>How members are chosen</p><div class="mst"><figure class="ms"><span class="top">1</span><i>&nbsp;</i><b>Travel</b></figure><figure class="ms"><span class="top">2</span><i>&nbsp;</i><b>Be rated</b></figure><figure class="ms"><span class="top">3</span><i>&nbsp;</i><b>Join</b></figure></div></div>
+        <ul class="modes"><li>Seasonal</li><li>One-time trips</li></ul>
+        <ul class="inc"><li><b>Ratings</b> community members and stakeholders rate the travellers who visit them</li><li><b>Club</b> highly rated travellers become members</li><li><b>Invites</b> members are invited to seasonal or one-time trips</li><li><b>Example</b> Jallikattu during Pongal</li></ul>
+        <a class="btn solid" href="club.html">How the club works</a></div></article>
+      <article class="pk reveal"><header><span class="pk-k">Six experiences</span><h3>Hands on</h3><p>Learn, watch and live the culture.</p></header>
+        <div class="pk-body"><div class="pk-price">Dates<b>To follow</b><small>some are seasonal</small></div><div class="mrow"><p>Travellers don't just watch</p><div class="mst"><figure class="ms"><span class="top">KAL</span><i>&nbsp;</i><b>Kalari</b></figure><figure class="ms"><span class="top">POT</span><i>&nbsp;</i><b>Pottery</b></figure><figure class="ms"><span class="top">ARC</span><i>&nbsp;</i><b>Archery</b></figure></div></div>
+        <ul class="modes"><li>Hands on</li><li>Small group</li></ul>
+        <ul class="inc"><li><b>Cooking</b> ritual cooking alongside your hosts</li><li><b>Pottery</b> traditional pottery, with your own hands</li><li><b>Kalari</b> sessions with a kalari teacher</li><li><b>Archery</b> pick up a bow and learn</li><li><b>Theyyam</b> help the performers get ready</li><li><b>Jallikattu</b> help get ready during Pongal</li></ul>
+        <a class="btn" href="#handson">See all six</a></div></article>
     </div>
-  </section>
+    <p class="note">Prices and dates on request. Send us an enquiry.</p>
+  </div></section>
+
+  
+
+  <div class="strip water" aria-hidden="true"><svg class="hills" style="bottom:56px;height:52px" viewBox="0 0 1600 60" preserveAspectRatio="none"><path d="M0 60V38Q200 6 420 32T860 20T1250 34T1600 16V60Z" fill="#0F2A25"/></svg><svg class="pm" style="left:12%;bottom:54px;width:34px;height:62px"><use href="#palm" width="34" height="62"/></svg><svg class="pm" style="left:84%;bottom:54px;width:38px;height:66px"><use href="#palm" width="38" height="66"/></svg><svg class="pm" style="left:55%;bottom:54px;width:26px;height:50px"><use href="#palm" width="26" height="50"/></svg><div class="lake"></div><span class="veh R" style="--dur:46s;--del:-5.2s;--x:6;bottom:22px;z-index:2"><span class="vf"><svg width="104" height="40"><use href="#boat" width="104" height="40"/></svg></span></span><span class="veh R" style="--dur:30s;--del:-12.1s;--x:35;bottom:22px;z-index:2"><span class="vf"><svg width="56" height="28"><use href="#canoe" width="56" height="28"/></svg></span></span><span class="veh R" style="--dur:60s;--del:-43.1s;--x:65;bottom:22px;z-index:2"><span class="vf"><svg width="104" height="40"><use href="#boat" width="104" height="40"/></svg></span></span><span class="veh L" style="--dur:52s;--del:-7.6s;--x:28;bottom:6px;z-index:3"><span class="vf"><svg width="104" height="40"><use href="#boat" width="104" height="40"/></svg></span></span><span class="veh L" style="--dur:36s;--del:-22.1s;--x:72;bottom:6px;z-index:3"><span class="vf"><svg width="56" height="28"><use href="#canoe" width="56" height="28"/></svg></span></span></div>
+
+  <section id="gallery"><div class="wrap">
+    <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-pass"/></svg></span><span class="txt"><small>Beta trips</small><b>From the road so far</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
+    <div class="sec-head reveal"><div><h2>Our first travellers, and the families who hosted them.</h2></div><p>Illustrations for now. Photos from our first beta journey, to Wayanad, are coming. Tap any frame to open it.</p></div>
+    <div class="chips reveal" id="chips"></div>
+    <div class="gal" id="gal"></div>
+    <p class="note">Illustrated placeholders. Each will be swapped for a real beta-trip photo.</p>
+  </div></section>
+
+  <div class="xev arena" id="arena" aria-hidden="true"><svg id="arenaSvg" width="100%" height="220"><g id="crowd"></g><g id="fence"></g><rect class="ar-gnd" y="180" width="100%" height="40"/><path class="xp-gnd" d="M0,196H4000M0,210H4000" stroke="#7a5238" stroke-width="2" stroke-dasharray="22 30" fill="none"/><g id="bullG" transform="translate(-260,6)"><g class="xp-bull">
+ <g class="xp-tail" style="transform-origin:111px 122px"><path d="M111,122 Q96,130 100,150" stroke="#EFE3CF" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="100" cy="152" r="3.5" fill="#2a1a12"/></g>
+ <g class="xp-leg" style="transform-origin:122px 146px;animation-delay:-.3s"><rect x="119" y="146" width="7" height="30" rx="3" fill="#D9CBB2"/><rect x="118.5" y="172" width="8" height="4" rx="1" fill="#2a1a12"/></g>
+ <g class="xp-leg" style="transform-origin:194px 146px;animation-delay:-.3s"><rect x="191" y="146" width="7" height="30" rx="3" fill="#D9CBB2"/><rect x="190.5" y="172" width="8" height="4" rx="1" fill="#2a1a12"/></g>
+ <ellipse cx="160" cy="128" rx="50" ry="22" fill="#EFE3CF"/>
+ <path d="M147,110 Q158,104 169,110 L167,148 Q158,151 149,148Z" fill="#B5452A" opacity=".9"/><path d="M147,120 Q158,114 169,120" stroke="#E6A93A" stroke-width="2" fill="none"/>
+ <ellipse cx="188" cy="108" rx="15" ry="12" fill="#E3D5BC"/>
+ <g class="xp-leg" style="transform-origin:130px 146px"><rect x="127" y="146" width="7" height="30" rx="3" fill="#EFE3CF"/><rect x="126.5" y="172" width="8" height="4" rx="1" fill="#2a1a12"/></g>
+ <g class="xp-leg" style="transform-origin:204px 146px"><rect x="201" y="146" width="7" height="30" rx="3" fill="#EFE3CF"/><rect x="200.5" y="172" width="8" height="4" rx="1" fill="#2a1a12"/></g>
+ <path d="M196,134 Q212,154 224,140Z" fill="#E3D5BC"/>
+ <ellipse cx="224" cy="128" rx="18" ry="11" fill="#EFE3CF" transform="rotate(22 224 128)"/>
+ <ellipse cx="238" cy="134" rx="6" ry="5" fill="#D9CBB2"/><circle cx="240" cy="134" r="1.3" fill="#2a1a12"/>
+ <circle cx="226" cy="124" r="1.8" fill="#2a1a12"/>
+ <path d="M222,118 Q212,98 230,90" stroke="#F3E7D3" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ <path d="M228,120 Q226,104 240,98" stroke="#CFC2A8" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path class="xp-flag" style="transform-origin:230px 90px" d="M230,90 L250,83 L241,97Z" fill="#E6A93A"/>
+</g></g></svg></div>
+<div class="xev-note"><div><small>Festival · Jallikattu</small><b>During Pongal</b><p>Help get ready for Jallikattu during Pongal. An invite for members of the Bodhirasa Traveller's Club.</p></div></div>
+
+  <section id="stories" class="pass-sec"><div class="wrap">
+    <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-lounge"/></svg></span><span class="txt"><small>Guest book</small><b>In their words</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
+    <div class="sec-head reveal"><div><h2>Travellers remember the kitchen table. So do hosts.</h2></div><p>Word for word, from a beta traveller's diary of the Wayanad journey.</p></div>
+    <div class="tstage reveal"><article class="tq" id="tq" aria-live="polite"><svg class="kolam static tk" id="tKolam" viewBox="-190 -190 380 380" aria-hidden="true"></svg><span class="tkind" id="tKind"></span><span class="qm" aria-hidden="true">&ldquo;</span><blockquote id="tText"></blockquote><div class="tby"><span class="mono" id="tMono"></span><div><b id="tName"></b><small id="tPlace"></small></div><span class="ttrip" id="tTrip"></span></div><div class="tprog"><i id="tBar"></i></div></article><ul class="tnav" id="tNav" role="tablist" aria-label="Choose a story"></ul></div>
+    <p class="note">Quoted word for word from a beta traveller's trip diary.</p>
+  </div></section>
 
   <div class="xev kal" id="kal" aria-hidden="true"><svg viewBox="0 0 1200 220" width="1200" height="220"><rect y="180" width="1200" height="40" fill="#6b2a1a"/><path d="M0,180H1200" stroke="#a24a2a" stroke-width="2"/><g transform="translate(60 40) scale(.8)"><circle cx="160" cy="108" r="66" fill="none" stroke="#F3E7D3" stroke-opacity=".18" stroke-width="2" stroke-dasharray="6 10" class="xp-ring"/>
 <g><path d="M160,132 L136,156 L132,178" stroke="#C98B5E" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M160,132 L184,156 L188,178" stroke="#C98B5E" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -986,8 +1096,71 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
 <g class="xp-sw" style="transform-origin:92px 96px"><path d="M96,102 L88,90" stroke="#A9714B" stroke-width="6" stroke-linecap="round"/><path d="M88,90 L134,66" stroke="#DDE6EE" stroke-width="3" stroke-linecap="round"/><rect x="83" y="86" width="9" height="4" fill="#5a1a16" transform="rotate(-30 88 90)"/></g></g></g></g>
 <g class="xp-spark2"><path d="M0,-12 L3,-3 L12,0 L3,3 L0,12 L-3,3 L-12,0 L-3,-3Z" fill="#FFE39A"/></g>
 <g transform="translate(600 0)"><rect x="-2" y="70" width="4" height="110" fill="#8d6a2a"/><path d="M-16,110 Q0,98 16,110Z" fill="#c99a3a"/><path d="M-12,140 Q0,128 12,140Z" fill="#c99a3a"/><path d="M-20,90 Q0,74 20,90Z" fill="#c99a3a"/><ellipse class="xp-flame" cx="0" cy="64" rx="4.5" ry="9" fill="#FFC857"/></g></svg></div>
-<div class="xev-note"><div><small>Hands on · Martial art</small><b>Kalari</b><p>Kalari and yoga with a kalari teacher. He shares some techniques, but not everything: by tradition some knowledge stays within the kalari.</p></div></div>
+<div class="xev-note"><div><small>Martial art · Kalari</small><b>With a kalari teacher in Wayanad</b><p>Kalari and yoga sessions with your teacher, who shares some of kalari's techniques, including how to defend yourself using certain points on the body. He won't share everything: some of it isn't allowed by tradition, and some would be dangerous, both for him and for you.</p></div></div>
 
+  <div class="block b-ajrakh" aria-hidden="true"></div>
+
+  <section class="pass-sec" id="passport">
+    <div class="wrap">
+      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-pass"/></svg></span><span class="txt"><small>Immigration</small><b>Your passport, filled</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
+      <div class="sec-head reveal">
+        <div><h2>A stamp for every place that stays with you.</h2></div>
+        <p>Each stamp marks a stop and the people behind it: a kalari teacher's family in Wayanad, the forest road through Nagarhole, dinner in Mysuru, the way home to Bengaluru, and invites like Jallikattu during Pongal.</p>
+      </div>
+      <div class="passport reveal zoom">
+        <div class="ppage left">
+          <div class="ph"><span>PASSPORT · PASSEPORT</span><span>02</span></div>
+          <div class="pdata">
+            <div class="photo"><img data-em alt=""></div>
+            <div class="pfields">
+              <div><small>Type</small><b>P</b></div>
+              <div><small>Code</small><b>BDR</b></div>
+              <div class="full"><small>Surname / Nom</small><b id="ppSur">TRAVELLER</b></div>
+              <div class="full"><small>Given names / Prénoms</small><b id="ppGiven">CURIOUS</b></div>
+              <div class="full"><small>Nationality</small><b>Citizen of the world</b></div>
+              <div><small>Date of issue</small><b>01 OCT 2026</b></div>
+              <div><small>Authority</small><b>Bodhirasa</b></div>
+              <div class="full"><small>Purpose of travel</small><b>Depth over display</b></div>
+            </div>
+          </div>
+          <svg class="pseal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#2E4A22" stroke-width="2"/><circle cx="50" cy="50" r="38" fill="none" stroke="#2E4A22" stroke-width="1"/><path d="M50 22 C40 36 40 44 50 56 C60 44 60 36 50 22Z M30 60 C40 60 46 66 50 78 C54 66 60 60 70 60" fill="none" stroke="#2E4A22" stroke-width="2"/></svg>
+          <div class="mrz" id="mrz"></div>
+        </div>
+        <div class="ppage right">
+          <div class="ph"><span>VISAS · ENTRIES</span><span>03</span></div>
+          <div class="stamps" id="stamps"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip hwy" aria-hidden="true"><svg class="hills" viewBox="0 0 1600 60" preserveAspectRatio="none"><path d="M0 60V38Q200 6 420 32T860 20T1250 34T1600 16V60Z" fill="#0F2A25"/></svg><svg class="pm" style="left:27%;bottom:64px;width:26px;height:50px"><use href="#palm" width="26" height="50"/></svg><svg class="pm" style="left:62%;bottom:64px;width:32px;height:60px"><use href="#palm" width="32" height="60"/></svg><svg class="pm" style="left:90%;bottom:64px;width:28px;height:54px"><use href="#palm" width="28" height="54"/></svg><div class="cat" style="bottom:56px"></div><div class="wire" style="bottom:108px"></div><div class="rail" style="bottom:58px"></div><div class="verge"></div><div class="tarmac"></div><span class="veh R trn" style="--dur:38s;--del:-8.2s;--x:6;bottom:63px;z-index:1;--L:519;color:#8C2F28"><span class="vf"><svg width="519" height="46"><use href="#rake5" width="519" height="46"/></svg></span></span><span class="veh R" style="--dur:27s;--del:-0.2s;--x:6;bottom:22px;z-index:2;color:#2E7D5B"><span class="vf"><svg width="120" height="51"><use href="#lorry" width="120" height="51"/></svg></span></span><span class="veh R" style="--dur:18s;--del:-4.7s;--x:28;bottom:22px;z-index:2;color:#F3E7D3"><span class="vf"><svg width="76" height="39"><use href="#taxi" width="76" height="39"/></svg></span></span><span class="veh R" style="--dur:20s;--del:-11.1s;--x:50;bottom:22px;z-index:2;color:#C0392B"><span class="vf"><svg width="48" height="42"><use href="#scooter" width="48" height="42"/></svg></span></span><span class="veh R" style="--dur:34s;--del:-29.0s;--x:72;bottom:22px;z-index:2;color:#2A5CA8"><span class="vf"><svg width="54" height="44"><use href="#erick" width="54" height="44"/></svg></span></span><span class="veh L" style="--dur:22s;--del:-0.3s;--x:17;bottom:3px;z-index:3"><span class="vf"><svg width="108" height="49"><use href="#bus" width="108" height="49"/></svg></span></span><span class="veh L" style="--dur:15s;--del:-4.2s;--x:39;bottom:3px;z-index:3;color:#1F6F8B"><span class="vf"><svg width="48" height="42"><use href="#bike" width="48" height="42"/></svg></span></span><span class="veh L" style="--dur:30s;--del:-17.4s;--x:61;bottom:3px;z-index:3"><span class="vf"><svg width="54" height="43"><use href="#auto" width="54" height="43"/></svg></span></span><span class="veh L" style="--dur:14s;--del:-12.2s;--x:83;bottom:3px;z-index:3;color:#F2B632"><span class="vf"><svg width="48" height="42"><use href="#bike" width="48" height="42"/></svg></span></span></div>
+
+  <section class="way-sec" id="way">
+    <div class="wrap">
+      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-arr"/></svg></span><span class="txt"><small>Arrivals</small><b>When you arrive</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
+      <div class="sec-head reveal">
+        <div><h2>From the arrivals hall to a seat at the family table.</h2></div>
+        <p>Here is the last day of our Wayanad beta journey, from the morning lesson to the road home.</p>
+      </div>
+      <div class="way">
+        <svg class="way-path" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+          <path class="base" d="M10 80 C120 10,200 10,210 80 S380 150,410 80 S580 10,610 80 S780 150,810 80 S950 20,990 60"/>
+          <path class="draw" id="wayDraw" d="M10 80 C120 10,200 10,210 80 S380 150,410 80 S580 10,610 80 S780 150,810 80 S950 20,990 60"/>
+        </svg>
+        <svg class="way-path" id="wayPlaneSvg" aria-hidden="true"><g id="wayPlane"><use href="#plane" x="-13" y="-10" width="26" height="20" fill="var(--brown)"/></g></svg>
+        <ol class="steps" id="steps">
+          <li class="step"><span class="dot">1</span><div class="day">Morning</div><h3>Kalari and yoga</h3><p>A final session, taught by your kalari teacher himself, with plenty of pauses for questions.</p></li>
+          <li class="step"><span class="dot">2</span><div class="day">Breakfast</div><h3>At the family table</h3><p>Breakfast at your teacher's home, cooked by his wife, then time to talk before packing up.</p></li>
+          <li class="step"><span class="dot">3</span><div class="day">Late morning</div><h3>Kalari massage</h3><p>A traditional kalari massage with warm oils, from a kalari master and his wife.</p></li>
+          <li class="step"><span class="dot">4</span><div class="day">Lunch</div><h3>Goodbyes</h3><p>One last lunch with the family, and time to say goodbye.</p></li>
+          <li class="step"><span class="dot">5</span><div class="day">Afternoon</div><h3>Head home</h3><p>The drive back through Nagarhole forest, dinner in Mysuru, and Bengaluru late at night.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  
 
   <section id="club" class="club-sec">
     <div class="wrap club-in">
@@ -1006,38 +1179,69 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
     </div>
   </section>
 
-  <div class="xev arena" id="arena" aria-hidden="true"><svg id="arenaSvg" width="100%" height="220"><g id="crowd"></g><g id="fence"></g><rect class="ar-gnd" y="180" width="100%" height="40"/><path class="xp-gnd" d="M0,196H4000M0,210H4000" stroke="#7a5238" stroke-width="2" stroke-dasharray="22 30" fill="none"/><g id="bullG" transform="translate(-260,6)"><g class="xp-bull">
- <g class="xp-tail" style="transform-origin:111px 122px"><path d="M111,122 Q96,130 100,150" stroke="#EFE3CF" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="100" cy="152" r="3.5" fill="#2a1a12"/></g>
- <g class="xp-leg" style="transform-origin:122px 146px;animation-delay:-.3s"><rect x="119" y="146" width="7" height="30" rx="3" fill="#D9CBB2"/><rect x="118.5" y="172" width="8" height="4" rx="1" fill="#2a1a12"/></g>
- <g class="xp-leg" style="transform-origin:194px 146px;animation-delay:-.3s"><rect x="191" y="146" width="7" height="30" rx="3" fill="#D9CBB2"/><rect x="190.5" y="172" width="8" height="4" rx="1" fill="#2a1a12"/></g>
- <ellipse cx="160" cy="128" rx="50" ry="22" fill="#EFE3CF"/>
- <path d="M147,110 Q158,104 169,110 L167,148 Q158,151 149,148Z" fill="#B5452A" opacity=".9"/><path d="M147,120 Q158,114 169,120" stroke="#E6A93A" stroke-width="2" fill="none"/>
- <ellipse cx="188" cy="108" rx="15" ry="12" fill="#E3D5BC"/>
- <g class="xp-leg" style="transform-origin:130px 146px"><rect x="127" y="146" width="7" height="30" rx="3" fill="#EFE3CF"/><rect x="126.5" y="172" width="8" height="4" rx="1" fill="#2a1a12"/></g>
- <g class="xp-leg" style="transform-origin:204px 146px"><rect x="201" y="146" width="7" height="30" rx="3" fill="#EFE3CF"/><rect x="200.5" y="172" width="8" height="4" rx="1" fill="#2a1a12"/></g>
- <path d="M196,134 Q212,154 224,140Z" fill="#E3D5BC"/>
- <ellipse cx="224" cy="128" rx="18" ry="11" fill="#EFE3CF" transform="rotate(22 224 128)"/>
- <ellipse cx="238" cy="134" rx="6" ry="5" fill="#D9CBB2"/><circle cx="240" cy="134" r="1.3" fill="#2a1a12"/>
- <circle cx="226" cy="124" r="1.8" fill="#2a1a12"/>
- <path d="M222,118 Q212,98 230,90" stroke="#F3E7D3" stroke-width="3.5" fill="none" stroke-linecap="round"/>
- <path d="M228,120 Q226,104 240,98" stroke="#CFC2A8" stroke-width="3" fill="none" stroke-linecap="round"/>
- <path class="xp-flag" style="transform-origin:230px 90px" d="M230,90 L250,83 L241,97Z" fill="#E6A93A"/>
-</g></g></svg></div>
-<div class="xev-note"><div><small>Traveller's Club · Seasonal</small><b>Jallikattu during Pongal</b><p>Help get ready for Jallikattu during Pongal. An invite for Traveller's Club members.</p></div></div>
+  <div class="block b-diamond" aria-hidden="true"></div>
 
-
-  <section id="checkin" class="enq-sec">
+  <section id="checkin">
     <div class="wrap">
-      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-ticket"/></svg></span><span class="txt"><small>Bodhirasa</small><b>Enquire</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
-      <div class="sec-head reveal"><div><h2>Send an enquiry</h2></div><p>Tell us which journey you&rsquo;re interested in.</p></div>
-      <form class="enq reveal" id="enqForm" novalidate>
-        <div class="enq-grid">
-          <div class="fld"><label for="e-name">Name</label><input id="e-name" autocomplete="name"></div>
-          <div class="fld"><label for="e-email">Email</label><input id="e-email" type="email" autocomplete="email"></div>
-          <div class="fld"><label for="e-journey">Journey</label><select id="e-journey"><option>Wayanad: Kalari with a teacher&rsquo;s family</option><option>Jallikattu during Pongal (Traveller&rsquo;s Club members)</option></select></div>
-          <div class="fld all"><label for="e-msg">Message</label><textarea id="e-msg" rows="3"></textarea></div>
+      <div class="sign reveal from-left"><span class="pict"><svg><use href="#p-ticket"/></svg></span><span class="txt"><small>Reservation counter</small><b>Your boarding pass</b></span><span class="arr"><svg><use href="#arrow"/></svg></span></div>
+      <div class="sec-head reveal">
+        <div><h2>Where will you wake up next?</h2></div>
+        <p>Fill in your pass and check in.</p>
+      </div>
+      <form class="bp reveal zoom" id="bpForm" novalidate>
+        <span class="notch t" aria-hidden="true"></span><span class="notch b" aria-hidden="true"></span>
+        <div class="bp-main">
+          <div class="bp-head">
+            <div class="air"><span class="emblem"><img data-em alt=""></span><b>BODHIRASA</b></div>
+            <div class="kind">BOARDING PASS<small>COMMUNITY CLASS</small></div>
+          </div>
+          <div class="block b-diamond" aria-hidden="true"></div>
+          <div class="bp-body">
+            <div class="route-row">
+              <div class="pt"><small>From</small><span class="big-code" id="codeFrom">BLR</span><span class="city" id="cityFrom">Bengaluru</span></div>
+              <div class="mid"><svg class="ico"><use href="#railcar"/></svg><span class="dash"></span><small id="flightNo">ROAD 1</small></div>
+              <div class="pt to"><small>To</small><span class="big-code" id="codeTo">WYD</span><span class="city" id="cityTo">Wayanad</span></div>
+            </div>
+            <div class="bp-grid">
+              <div class="fld wide"><label for="f-name">Passenger name</label><input id="f-name" autocomplete="name" placeholder="Asha Menon"></div>
+              <div class="fld wide"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" placeholder="you@example.com" style="text-transform:none"></div>
+              <div class="fld"><label for="f-from">Travelling from</label><input id="f-from" placeholder="Bengaluru"></div>
+              <div class="fld wide"><label for="f-journey">Journey</label>
+                <select id="f-journey"><option value="WYD">Wayanad: Kalari with a teacher's family</option><option value="PNG">Jallikattu during Pongal (club members)</option></select></div>
+              <div class="fld"><label for="f-size">Travellers</label>
+                <select id="f-size"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+              <div class="fld"><label for="f-month">Date</label><select id="f-month"></select></div>
+              <div class="fld"><span class="lb">Boarding</span><span class="val" id="vBoard">06:10</span></div>
+              <div class="fld"><span class="lb">Gate</span><span class="val" id="vGate">A1</span></div>
+              <div class="fld"><span class="lb">Seat</span><span class="val" id="vSeat">14A 14B</span></div>
+              <div class="fld all"><label for="f-msg">Note to your host family</label><textarea id="f-msg" rows="2" placeholder="What are you hoping to find?"></textarea></div>
+            </div>
+            <div class="bp-foot">
+              <p class="note" id="formNote" role="status"></p>
+              <button class="btn solid" type="submit">Check in <svg class="ico"><use href="#kmini"/></svg></button>
+            </div>
+          </div>
         </div>
-        <div class="enq-foot"><p class="note" id="enqNote" role="status"></p><button class="btn solid" type="submit">Send enquiry <svg class="ico"><use href="#kmini"/></svg></button></div>
+        <aside class="bp-stub" aria-label="Boarding pass stub">
+          <div class="bp-head"><div class="kind" style="text-align:center">BOARDING PASS<small>PASSENGER STUB</small></div></div>
+          <div class="block b-diamond" aria-hidden="true"></div>
+          <div class="stub-body">
+            <div class="mini"><span id="sFrom">BLR</span><svg class="ico"><use href="#railcar"/></svg><span id="sTo">WYD</span></div>
+            <div class="stub-grid">
+              <div class="fld"><span class="lb">Passenger</span><span class="val" id="sName">—</span></div>
+              <div class="fld"><span class="lb">Flight</span><span class="val" id="sFlight">ROAD 1</span></div>
+              <div class="fld"><span class="lb">Date</span><span class="val" id="sDate">—</span></div>
+              <div class="fld"><span class="lb">Seat</span><span class="val" id="sSeat">14A 14B</span></div>
+              <div class="fld"><span class="lb">Gate</span><span class="val" id="sGate">A1</span></div>
+              <div class="fld"><span class="lb">Zone</span><span class="val">2</span></div>
+              <div class="fld"><span class="lb">Boarding</span><span class="val" id="sBoard">06:10</span></div>
+              <div class="fld"><span class="lb">Class</span><span class="val">Community</span></div>
+            </div>
+            <p class="stub-note">Be on the platform 20 min before</p>
+            <canvas id="barcode" width="520" height="140" aria-hidden="true"></canvas>
+            <svg class="checked" id="checked" viewBox="0 0 200 90" aria-hidden="true"><g filter="url(#ink)" fill="none" stroke="#3F6B2F" stroke-width="4"><rect x="6" y="6" width="188" height="78" rx="10"/><rect x="14" y="14" width="172" height="62" rx="6" stroke-width="1.5"/></g><text x="100" y="54" text-anchor="middle" fill="#3F6B2F" filter="url(#ink)" style="font:700 26px 'B612 Mono',monospace;letter-spacing:2px">CHECKED IN</text></svg>
+          </div>
+        </aside>
       </form>
     </div>
   </section>
@@ -1045,9 +1249,11 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
 
 <footer>
   <div class="block b-warli" aria-hidden="true"></div>
+  <div class="wrap"><div class="shelf" id="shelf" aria-hidden="true"></div></div>
+  <div class="golu-cap"><b>Heritage</b>Take back a piece of Indian heritage that is lost, unpopular and fading.</div>
   <div class="wrap foot">
     <div class="lockup"><span class="emblem"><img data-em alt="Bodhirasa emblem"></span><div><b>BODHIRASA</b><span>Depth over display</span></div></div>
-    <small>Immersive cultural travel · © 2026</small>
+    <small><span class="scr">பயணம் · യാത്ര · ಪ್ರಯಾಣ · ప్రయాణం</span><br>Immersive cultural travel · © 2026</small>
   </div>
 </footer>
 
@@ -1067,18 +1273,10 @@ const planeUse='<svg class="ico"><use href="#railcar"/></svg>';const potUse='<sv
 
 /* ---------- data ---------- */
 const J=[
- {id:'hampi',scene:'hampi',tag:'Boulder ruins · Auto',title:'Karnataka: Hampi, Stones & Stories',code:'HPT',city:'Hosapete, for Hampi',flight:'AUTO 4',gate:'PF1',time:'06:40',board:'06:10',dest:'HAMPI',status:'BOARDING',days:7,group:'6–10',season:'Oct–Feb',
-  host:'Hosted by farming families across the Tungabhadra. Cycle between boulder-strewn ruins, weave with a women\'s co-op and share jolada rotti on a rooftop under the stars.',lat:15.27,lon:76.39,place:'Hampi'},
- {id:'coorg',scene:'forest',tag:'Coffee hills · Bus',title:'Coorg: Coffee & Cloud',code:'MYS',city:'Mysuru, for Coorg',flight:'BUS 84',gate:'PF2',time:'08:15',board:'07:45',dest:'COORG',status:'ON TIME',days:7,group:'6–10',season:'Oct–Mar',
-  host:'Hosted by Kodava coffee-planter families. Walk the estate at first light, learn the Kodava wedding songs and roll akki otti on a wood fire.',lat:12.42,lon:75.74,place:'Madikeri'},
- {id:'nilgiri',scene:'tea',tag:'Tea hills · Toy train',title:'Nilgiris: Toy Train & Tea',code:'MTP',city:'Mettupalayam',flight:'TOY 01',gate:'PF3',time:'07:10',board:'06:40',dest:'NILGIRIS',status:'GATE OPEN',days:6,group:'6–10',season:'Sep–Dec',
-  host:'Ride the blue Nilgiri Mountain Railway up to Coonoor, then stay with Badaga tea-farming families, learn Toda embroidery and pluck two leaves and a bud at dawn.',lat:11.35,lon:76.79,place:'Coonoor'},
- {id:'kerala',scene:'backwater',tag:'Backwaters · Boat',title:'Kerala: The Slow Waters',code:'ALLP',city:'Alappuzha',flight:'BOAT 3',gate:'PF2',time:'10:30',board:'10:00',dest:'VEMBANAD LAKE',status:'ON TIME',days:8,group:'4–8',season:'Sep–Mar',
-  host:'Hosted by a fishing cooperative on Vembanad Lake. Row with a Kuttanad boat crew, wrap karimeen in banana leaf and watch a Kathakali dancer\'s two-hour make-up ritual.',lat:9.5,lon:76.35,place:'Vembanad Lake'},
- {id:'tn',scene:'temple',tag:'Temple towns · Train',title:'Tamil Nadu: Temple Towns',code:'TPJ',city:'Tiruchirappalli',flight:'12635',gate:'PF1',time:'13:05',board:'12:35',dest:'THANJAVUR',status:'ON TIME',days:8,group:'6–10',season:'Nov–Feb',
-  host:'Hosted by families in Thanjavur and Chettinad. Draw kolam at dawn, watch bronze casters in Swamimalai and eat a many-course Chettinad lunch off a banana leaf.',lat:10.79,lon:79.14,place:'Thanjavur'},
- {id:'coast',scene:'island',tag:'Coromandel coast · Auto',title:'Puducherry: Fishing Hamlets',code:'PDY',city:'Puducherry',flight:'AUTO 9',gate:'PF4',time:'15:50',board:'15:20',dest:'PUDUCHERRY',status:'LAST CALL',days:6,group:'4–8',season:'Nov–Feb',
-  host:'Hosted by Pattinavar fishing families. Help launch a catamaran at dawn, learn pulli kolam on the doorstep and cycle the mustard-yellow lanes of the French Quarter.',lat:11.93,lon:79.83,place:'Puducherry'}
+ {id:'wayanad',scene:'forest',tag:'Kalari · By road',title:"Wayanad: Kalari with a teacher's family",code:'WYD',city:'Wayanad',flight:'ROAD 1',gate:'PF1',time:'06:40',board:'06:10',dest:'WAYANAD',status:'BOARDING',days:5,group:'Small',season:'TBA',
+  host:'Five days with a kalari teacher and his family in Wayanad: daily kalari and yoga, a traditional kalari massage, home-cooked meals, and the drive home through Nagarhole forest.',lat:11.69,lon:76.08,place:'Wayanad'},
+ {id:'pongal',scene:'temple',tag:'Festival · Club invite',title:'Jallikattu during Pongal',code:'PNG',city:'Pongal',flight:'CLUB 1',gate:'PF2',time:'TBA',board:'TBA',dest:'JALLIKATTU',status:'CLUB ONLY',days:'TBA',group:'Club',season:'Pongal',
+  host:"An invite for members of the Bodhirasa Traveller's Club: help get ready for Jallikattu during Pongal.",place:'Jallikattu'}
 ];
 
 /* headline split */
@@ -1161,21 +1359,27 @@ function drawBoat(c,x,y,s,night,t){c.save();c.translate(x,y+Math.sin(t*1.3)*1.4)
 /* ---------- hero ---------- */
 const hero=$('heroCanvas'),hctx=hero.getContext('2d');
 let HW=0,HH=0,DPR=1,L={},heroVisible=true,t0=performance.now();
+const MODES=['night','sunrise','sunset'];
+let heroMode='night';try{const m=localStorage.getItem('bdr-hero-mode');if(MODES.includes(m))heroMode=m;}catch(e){}
 function mk(){const cv=document.createElement('canvas');cv.width=HW*DPR;cv.height=HH*DPR;const c=cv.getContext('2d');c.scale(DPR,DPR);return[cv,c];}
 function buildHero(){
   const rect=hero.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);HW=Math.max(320,rect.width);HH=Math.max(400,rect.height);
   hero.width=HW*DPR;hero.height=HH*DPR;
-  const night=isNight(),mobile=HW<700;
+  const mode=heroMode,night=true,warm=mode!=='night',mobile=HW<700;
   const textBottom=hero.parentElement.querySelector('.ctas').getBoundingClientRect().bottom-rect.top;
   const land=Math.max(HH*.3,HH-textBottom);const hz=HH-land*.42;const farAmp=Math.max(80,hz-textBottom+10);
-  const P=night?{sky:[[0,'#060D14'],[.55,'#15283A'],[1,'#34495A']],far:['#6E3329','#42201A'],snow:'214,224,230',mid:['#5E1F1A','#3A1410'],near:['#1F3321','#142214'],tree:'#0C160C',
+  const P=!warm?{sky:[[0,'#060D14'],[.55,'#15283A'],[1,'#34495A']],far:['#6E3329','#42201A'],snow:'214,224,230',mid:['#5E1F1A','#3A1410'],near:['#1F3321','#142214'],tree:'#0C160C',
       sea:['#2A2F40','#0A0C14'],line:'160,200,220',haze:'52,73,90',shade:'20,4,4',cloud:['70,90,105',.18]}
-    :{sky:[[0,'#6FA8C8'],[.55,'#B7D5E1'],[1,'#EEEFE4']],far:['#A6B7C2','#D5DCDA'],snow:'255,255,255',mid:['#9A7656','#C4A47E'],near:['#4B7636','#6A8F45'],tree:'#2B4A22',
-      sea:['#5E9FA8','#24586A'],line:'255,255,255',haze:'238,236,226',shade:'45,40,55',cloud:['255,255,255',.8]};
+    :mode==='sunrise'?{sky:[[0,'#1C2A4A'],[.4,'#5E5482'],[.7,'#D98C86'],[.9,'#F6BE8A'],[1,'#FFE2B0']],far:['#6E6488','#4A4266'],snow:'255,222,206',mid:['#4E3448','#2E1E2C'],near:['#1E3024','#121C16'],tree:'#0C160E',
+       sea:['#D99A86','#26304A'],line:'255,226,196',haze:'246,196,170',shade:'30,20,44',cloud:['255,206,190',.55],sun:'#FFE3A6',sunGlow:'255,214,160',glint:'255,236,200',trail:'255,232,214',plane:'#F4E4DA',overlay:'255,190,150'}
+    :{sky:[[0,'#160F2C'],[.4,'#4A2346'],[.68,'#B4483E'],[.88,'#EC8A3E'],[1,'#F9C26A']],far:['#5C2E48','#3A1C30'],snow:'255,196,160',mid:['#43161E','#2A0E14'],near:['#1A2016','#10140E'],tree:'#0A0E08',
+       sea:['#C9623A','#1E0E18'],line:'255,196,140',haze:'236,140,90',shade:'30,8,16',cloud:['255,150,100',.5],sun:'#FFB04A',sunGlow:'255,150,70',glint:'255,210,150',trail:'255,200,160',plane:'#F2D6C2',overlay:'236,110,60'};
   let c;
   [L.sky,c]=mk();sky(c,HW,HH,P.sky);
-  if(night){const r=rng(3);L.stars=[];for(let k=0;k<180;k++)L.stars.push([r()*HW,r()*hz*.9,r()*1.3+.3,r()*6]);}
+  if(!warm){const r=rng(3);L.stars=[];for(let k=0;k<180;k++)L.stars.push([r()*HW,r()*hz*.9,r()*1.3+.3,r()*6]);}
   L.sunX=HW*(mobile?.8:.74);L.sunY=Math.max(mobile?90:140,hz-farAmp*.75);
+  if(warm){L.sunX=HW*(mode==='sunrise'?(mobile?.78:.8):(mobile?.66:.62));L.sunY=hz-farAmp*(mode==='sunrise'?.62:.42);
+    glow(c,L.sunX,hz,Math.max(HW*.55,520),P.sunGlow,mode==='sunrise'?.45:.55);}
   [L.far,c]=mk();range(c,HW,HH,{seed:11,base:hz,amp:farAmp,floor:.28,rough:.56,pow:1.5,c1:P.far[0],c2:P.far[1],snow:night?.2:.3,snowRGB:P.snow,shade:.4,shadeRGB:P.shade,sun:-1,mist:P.haze,mistA:night?.45:.9,mistH:.5});
   [L.mid,c]=mk();range(c,HW,HH,{seed:23,base:hz+2,amp:farAmp*.52,floor:.15,rough:.58,pow:1.2,c1:P.mid[0],c2:P.mid[1],shade:.5,shadeRGB:night?'0,0,0':'70,40,20',sun:-1,mist:P.haze,mistA:.45,mistH:.35,texture:night?null:'rgba(90,110,50,.35)',textureN:500,textureS:1.5});
   [L.near,c]=mk();
@@ -1189,32 +1393,33 @@ function buildHero(){
   [L.sea,c]=mk();water(c,HW,HH,hz,P.sea[0],P.sea[1],8,night?220:300,P.line);
   const tmp=document.createElement('canvas');tmp.width=HW*DPR;tmp.height=HH*DPR;const tc=tmp.getContext('2d');tc.drawImage(L.far,0,0);tc.drawImage(L.mid,0,0);tc.drawImage(L.near,0,0);
   c.save();c.setTransform(1,0,0,1,0,0);c.scale(DPR,DPR);reflect(c,tmp,HW,HH,hz,night?.62:.3,night?.62:.45);c.restore();
-  if(night){const rg=c.createLinearGradient(0,hz,0,HH);rg.addColorStop(0,'rgba(116,35,30,.34)');rg.addColorStop(.55,'rgba(116,35,30,.16)');rg.addColorStop(1,'rgba(116,35,30,.05)');c.fillStyle=rg;c.fillRect(0,hz,HW,HH-hz);}
+  {const oc=warm?P.overlay:'116,35,30';const rg=c.createLinearGradient(0,hz,0,HH);rg.addColorStop(0,`rgba(${oc},${warm?.3:.34})`);rg.addColorStop(.55,`rgba(${oc},.16)`);rg.addColorStop(1,`rgba(${oc},.05)`);c.fillStyle=rg;c.fillRect(0,hz,HW,HH-hz);}
   const sg=c.createLinearGradient(0,hz,0,hz+10);sg.addColorStop(0,`rgba(${P.haze},.7)`);sg.addColorStop(1,`rgba(${P.haze},0)`);c.fillStyle=sg;c.fillRect(0,hz,HW,10);
-  L.hz=hz;L.night=night;L.farAmp=farAmp;
+  L.hz=hz;L.night=night;L.warm=warm;L.P=P;L.farAmp=farAmp;
   L.clouds=[0,1,2,3].map(k=>({img:cloudSprite(360,120,P.cloud[0],P.cloud[1],k+4),x:rng(k+50)()*HW,y:70+k*Math.max(30,(hz-farAmp)*.12),s:.45+k*.12,v:5+k*2.4}));
   L.glint=[];const r=rng(77);for(let k=0;k<140;k++)L.glint.push([r(),r()-.5,r()*6,3+r()*14]);
   L.birds=[0,1,2,3,4].map(k=>[k*18+rng(k)()*10,(k%2)*10+k*4,rng(k+9)()*6]);
 }
 function frame(now){
-  const t=(now-t0)/1000,c=hctx,sy=scrollY,night=L.night;c.setTransform(DPR,0,0,DPR,0,0);c.drawImage(L.sky,0,0,HW,HH);
-  if(night)L.stars.forEach(s=>{c.fillStyle=`rgba(255,255,255,${.35+.45*Math.sin(t*1.3+s[3])**2})`;c.fillRect(s[0],s[1],s[2],s[2]);});
+  const t=(now-t0)/1000,c=hctx,sy=scrollY,night=L.night,warm=L.warm,P=L.P;c.setTransform(DPR,0,0,DPR,0,0);c.drawImage(L.sky,0,0,HW,HH);
+  if(!warm)L.stars.forEach(s=>{c.fillStyle=`rgba(255,255,255,${.35+.45*Math.sin(t*1.3+s[3])**2})`;c.fillRect(s[0],s[1],s[2],s[2]);});
   const sunY=L.sunY+sy*.45;
-  if(night){glow(c,L.sunX,sunY,140,'200,220,235',.18);c.fillStyle='#EDE7D6';c.beginPath();c.arc(L.sunX,sunY,22,0,7);c.fill();}
+  if(warm){glow(c,L.sunX,sunY,Math.min(HW*.45,460),P.sunGlow,.5);glow(c,L.sunX,sunY,90,P.sunGlow,.85);c.fillStyle=P.sun;c.beginPath();c.arc(L.sunX,sunY,mobile2()?26:36,0,7);c.fill();}
+  else if(night){glow(c,L.sunX,sunY,140,'200,220,235',.18);c.fillStyle='#EDE7D6';c.beginPath();c.arc(L.sunX,sunY,22,0,7);c.fill();}
   else{glow(c,L.sunX,sunY,Math.min(HW*.4,420),'255,222,150',.55);glow(c,L.sunX,sunY,70,'255,238,196',.9);c.fillStyle='#FFF0CF';c.beginPath();c.arc(L.sunX,sunY,30,0,7);c.fill();}
   L.clouds.forEach(cl=>{const x=((cl.x+t*cl.v)%(HW+400))-300;c.drawImage(cl.img,x,cl.y+sy*.3,360*cl.s,120*cl.s);});
   const p=(t%18)/13;
   if(p<=1){const px=-120+p*(HW+240),py=(HW<700?HH*.13+60:HH*.16)-p*HH*.05+sy*.2,sc=HW<700?1.1:1.5;const tail=px-22*sc,trail=Math.min(420,p*(HW+240));
-    const tg=c.createLinearGradient(tail,0,tail-trail,0);const tcol=night?'190,215,230':'255,255,255';tg.addColorStop(0,`rgba(${tcol},.85)`);tg.addColorStop(1,`rgba(${tcol},0)`);
+    const tg=c.createLinearGradient(tail,0,tail-trail,0);const tcol=warm?P.trail:night?'190,215,230':'255,255,255';tg.addColorStop(0,`rgba(${tcol},.85)`);tg.addColorStop(1,`rgba(${tcol},0)`);
     c.strokeStyle=tg;c.lineCap='round';[-1.2,1.6].forEach((off,k)=>{c.lineWidth=1.6+k*.4;c.beginPath();c.moveTo(tail,py+off*sc);c.lineTo(tail-trail,py+off*sc+trail*.075);c.stroke();});
-    drawPlaneSide(c,px,py,sc,night?'#B9CBD6':'#FAFAF7',night,t);}
-  if(!night){const bx=((t*26)%(HW+300))-150,by=L.hz-L.farAmp*.9+sy*.25;c.strokeStyle='rgba(40,40,40,.55)';c.lineWidth=1.4;
+    drawPlaneSide(c,px,py,sc,warm?P.plane:night?'#B9CBD6':'#FAFAF7',night&&!warm,t);}
+  if(warm||!night){const bx=((t*26)%(HW+300))-150,by=L.hz-L.farAmp*.9+sy*.25;c.strokeStyle=warm?'rgba(20,10,20,.7)':'rgba(40,40,40,.55)';c.lineWidth=1.4;
     L.birds.forEach(b=>{const f=Math.sin(t*6+b[2])*3,x=bx+b[0],y=by+b[1];c.beginPath();c.moveTo(x-6,y-f);c.quadraticCurveTo(x-3,y-3,x,y);c.quadraticCurveTo(x+3,y-3,x+6,y-f);c.stroke();});}
   c.drawImage(L.far,0,sy*.32,HW,HH);c.drawImage(L.mid,0,sy*.22,HW,HH);c.drawImage(L.near,0,sy*.12,HW,HH);c.drawImage(L.sea,0,sy*.08,HW,HH);
-  const hz=L.hz+sy*.08,col=night?'220,230,240':'255,242,210';
-  L.glint.forEach(g=>{const y=hz+Math.pow(g[0],1.5)*(HH-hz);const x=L.sunX+g[1]*(20+g[0]*HW*.14)*2;const a=Math.max(0,Math.sin(t*2.2+g[2]))*(night?.5:.8)*(1-g[0]*.5);c.fillStyle=`rgba(${col},${a})`;c.fillRect(x,y,g[3]*(.5+g[0]),1.2+g[0]*1.2);});
-  {const bs=Math.max(.75,Math.min(1.25,HW/1100)),bx=((t*9+HW*.55)%(HW+360))-180;drawBoat(c,bx,hz+(HH-hz)*.5,bs,night,t);}
-  c.strokeStyle=night?'rgba(160,200,220,.12)':'rgba(255,255,255,.18)';c.lineWidth=1;
+  const hz=L.hz+sy*.08,col=warm?P.glint:night?'220,230,240':'255,242,210';
+  L.glint.forEach(g=>{const y=hz+Math.pow(g[0],1.5)*(HH-hz);const x=L.sunX+g[1]*(20+g[0]*HW*.14)*2;const a=Math.max(0,Math.sin(t*2.2+g[2]))*(warm?.75:night?.5:.8)*(1-g[0]*.5);c.fillStyle=`rgba(${col},${a})`;c.fillRect(x,y,g[3]*(.5+g[0]),1.2+g[0]*1.2);});
+  {const bs=Math.max(.75,Math.min(1.25,HW/1100)),bx=((t*9+HW*.55)%(HW+360))-180;drawBoat(c,bx,hz+(HH-hz)*.5,bs,night&&!warm,t);}
+  c.strokeStyle=warm?`rgba(${P.line},.14)`:night?'rgba(160,200,220,.12)':'rgba(255,255,255,.18)';c.lineWidth=1;
   for(let k=0;k<7;k++){const y=hz+(HH-hz)*(.15+k*.12);c.beginPath();for(let x=0;x<=HW;x+=12){const yy=y+Math.sin(x*.02+t*(.8+k*.1)+k)*(1.2+k*.5);x?c.lineTo(x,yy):c.moveTo(x,yy);}c.stroke();}
 }
 function loop(now){if(heroVisible)frame(now);requestAnimationFrame(loop);}
@@ -1226,6 +1431,14 @@ const rebuild=()=>{buildHero();if(reduce)frame(performance.now()+4000);};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{rebuild();},200);});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',rebuild);
 new MutationObserver(rebuild).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function mobile2(){return HW<700;}
+const skyBtns=[...document.querySelectorAll('.sky-toggle button')];
+const syncSky=()=>skyBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===heroMode));
+syncSky();
+skyBtns.forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.mode;if(m===heroMode)return;
+  let snap=null;if(!reduce){snap=document.createElement('canvas');snap.className='hero-fade';snap.width=hero.width;snap.height=hero.height;snap.getContext('2d').drawImage(hero,0,0);hero.after(snap);}
+  heroMode=m;try{localStorage.setItem('bdr-hero-mode',m);}catch(e){}syncSky();rebuild();frame(performance.now());
+  if(snap){requestAnimationFrame(()=>requestAnimationFrame(()=>{snap.style.opacity='0';}));setTimeout(()=>snap.remove(),1000);}}));
 
 /* ---------- card scenes ---------- */
 const scenes={
@@ -1309,12 +1522,153 @@ function matkaSVG(pattern,body){const id='mk'+(mkId++);const band='<path d="M18 
   <g clip-path="url(#${id}c)" fill="none" stroke="#F3E7D3" stroke-width="2.3" stroke-linecap="round" opacity=".92">${pat}</g>
   <path d="${MK_BODY}" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1"/>
   <ellipse cx="60" cy="14" rx="21" ry="6" fill="#5A1A16" stroke="#C98474" stroke-width="2"/><ellipse cx="60" cy="14" rx="14" ry="3.2" fill="#1E0C05"/></svg>`;}
+$('shelf').innerHTML=(function(){const P=['D2',['dots','#8C2F28',54],['zigzag','#74231E',72],['vine','#8C2F28',94],'D1',['dots','#9A3B2E',94],['zigzag','#74231E',72],['vine','#8C2F28',54],'D3'];const D={D1:'<div class="golu big"><svg viewBox="112 84 96 134" width="112" height="156"><g class="xp-rock">\n <ellipse cx="160" cy="200" rx="32" ry="15" fill="#2F7A66" stroke="#E6A93A" stroke-width="1.5"/>\n <path d="M137,200 C133,170 141,150 160,146 C179,150 187,170 183,200 Z" fill="#E6A93A"/>\n <path d="M140,182 Q160,190 180,182" stroke="#74231E" stroke-width="4" fill="none"/>\n <path d="M139,172 Q160,180 181,172" stroke="#B5452A" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>\n <ellipse cx="136" cy="168" rx="5" ry="9" fill="#C98B5E" transform="rotate(12 136 168)"/><ellipse cx="184" cy="168" rx="5" ry="9" fill="#C98B5E" transform="rotate(-12 184 168)"/>\n <g class="xp-head">\n  <path d="M145,120 L149,94 L155,108 L160,88 L165,108 L171,94 L175,120 Z" fill="#E6A93A" stroke="#b8801f" stroke-width="1"/>\n  <circle cx="160" cy="128" r="16" fill="#C98B5E"/>\n  <circle cx="153.5" cy="128" r="2" fill="#1a0f0a"/><circle cx="166.5" cy="128" r="2" fill="#1a0f0a"/>\n  <circle cx="160" cy="121.5" r="1.8" fill="#C0392B"/>\n  <path d="M155,135 Q160,140 165,135" stroke="#5a1a16" stroke-width="1.6" fill="none" stroke-linecap="round"/>\n  <circle cx="143.5" cy="132" r="2.4" fill="#E6A93A"/><circle cx="176.5" cy="132" r="2.4" fill="#E6A93A"/>\n </g>\n</g></svg></div>',D2:'<div class="golu"><svg viewBox="112 84 96 134" width="96" height="134"><g class="xp-rock" style="animation-delay:-.7s">\n <ellipse cx="160" cy="200" rx="32" ry="15" fill="#2E5FA8" stroke="#E6A93A" stroke-width="1.5"/>\n <path d="M137,200 C133,170 141,150 160,146 C179,150 187,170 183,200 Z" fill="#B5452A"/>\n <path d="M140,182 Q160,190 180,182" stroke="#74231E" stroke-width="4" fill="none"/>\n <path d="M139,172 Q160,180 181,172" stroke="#B5452A" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>\n <ellipse cx="136" cy="168" rx="5" ry="9" fill="#C98B5E" transform="rotate(12 136 168)"/><ellipse cx="184" cy="168" rx="5" ry="9" fill="#C98B5E" transform="rotate(-12 184 168)"/>\n <g class="xp-head" style="animation-delay:-.7s">\n  <path d="M145,120 L149,94 L155,108 L160,88 L165,108 L171,94 L175,120 Z" fill="#E6A93A" stroke="#b8801f" stroke-width="1"/>\n  <circle cx="160" cy="128" r="16" fill="#C98B5E"/>\n  <circle cx="153.5" cy="128" r="2" fill="#1a0f0a"/><circle cx="166.5" cy="128" r="2" fill="#1a0f0a"/>\n  <circle cx="160" cy="121.5" r="1.8" fill="#C0392B"/>\n  <path d="M155,135 Q160,140 165,135" stroke="#5a1a16" stroke-width="1.6" fill="none" stroke-linecap="round"/>\n  <circle cx="143.5" cy="132" r="2.4" fill="#E6A93A"/><circle cx="176.5" cy="132" r="2.4" fill="#E6A93A"/>\n </g>\n</g></svg></div>',D3:'<div class="golu"><svg viewBox="112 84 96 134" width="96" height="134"><g class="xp-rock" style="animation-delay:-.3s">\n <ellipse cx="160" cy="200" rx="32" ry="15" fill="#2E5FA8" stroke="#E6A93A" stroke-width="1.5"/>\n <path d="M137,200 C133,170 141,150 160,146 C179,150 187,170 183,200 Z" fill="#6B3FA0"/>\n <path d="M140,182 Q160,190 180,182" stroke="#74231E" stroke-width="4" fill="none"/>\n <path d="M139,172 Q160,180 181,172" stroke="#B5452A" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>\n <ellipse cx="136" cy="168" rx="5" ry="9" fill="#C98B5E" transform="rotate(12 136 168)"/><ellipse cx="184" cy="168" rx="5" ry="9" fill="#C98B5E" transform="rotate(-12 184 168)"/>\n <g class="xp-head" style="animation-delay:-.3s">\n  <path d="M145,120 L149,94 L155,108 L160,88 L165,108 L171,94 L175,120 Z" fill="#E6A93A" stroke="#b8801f" stroke-width="1"/>\n  <circle cx="160" cy="128" r="16" fill="#C98B5E"/>\n  <circle cx="153.5" cy="128" r="2" fill="#1a0f0a"/><circle cx="166.5" cy="128" r="2" fill="#1a0f0a"/>\n  <circle cx="160" cy="121.5" r="1.8" fill="#C0392B"/>\n  <path d="M155,135 Q160,140 165,135" stroke="#5a1a16" stroke-width="1.6" fill="none" stroke-linecap="round"/>\n  <circle cx="143.5" cy="132" r="2.4" fill="#E6A93A"/><circle cx="176.5" cy="132" r="2.4" fill="#E6A93A"/>\n </g>\n</g></svg></div>'};return P.map(m=>typeof m==='string'?D[m]:`<div class="matka" style="width:${m[2]}px;height:${m[2]*1.1}px">${matkaSVG(m[0],m[1])}</div>`).join('');})();
 
+/* cards */
+$('cards').innerHTML=J.map(j=>`<article class="card reveal" id="j-${j.id}">
+  <div class="art"><canvas data-scene="${j.scene}" width="720" height="450"></canvas><span class="tag">${j.tag}</span><span class="fcode">${j.flight} · ${j.code}</span></div>
+  <div class="body"><h3>${j.title.replace('&','&amp;')}</h3><p class="host">${j.host}</p>
+  <div class="facts"><div><small>Days</small><b>${j.days}</b></div><div><small>Alight at</small><b>${j.code}</b></div><div><small>Group</small><b>${j.group}</b></div><div><small>Season</small><b>${j.season}</b></div></div></div></article>`).join('');
+function drawCards(){document.querySelectorAll('canvas[data-scene]').forEach(cv=>{const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);scenes[cv.dataset.scene](c,cv.width,cv.height);});}
+drawCards();
+
+/* gallery + testimonials */
+const G=[['backwater','wide','Kerala','Dawn row on Vembanad','Illustration · photo to come'],['temple','tall','Tamil Nadu','Kolam at sunrise, Thanjavur','Illustration · photo to come'],['tea','norm','Hills','Two leaves and a bud','Illustration · photo to come'],['hampi','norm','Karnataka','Coracle at dusk','Illustration · photo to come'],['forest','tall','Hills','Coffee estate in the mist','Illustration · photo to come'],['island','wide','Coast','Launching the catamaran','Illustration · photo to come']];
+const SZ={wide:[1188,380],tall:[580,788],norm:[580,380]};
+$('gal').innerHTML=G.map(g=>`<figure class="gi ${g[1]}" data-t="${g[2]}" data-s="${g[0]}" data-c="${g[3]}|${g[4]}"><canvas width="${SZ[g[1]][0]}" height="${SZ[g[1]][1]}"></canvas><figcaption><b>${g[3]}</b><span>${g[4]}</span></figcaption></figure>`).join('')+'<figure class="gi ph" data-t="*">Your beta-trip photo goes here</figure>';
+document.querySelectorAll('.gi[data-s]').forEach(f=>{const cv=f.querySelector('canvas');scenes[f.dataset.s](cv.getContext('2d'),cv.width,cv.height);});
+const tags=['All',...new Set(G.map(g=>g[2]))];
+$('chips').innerHTML=tags.map((t,k)=>`<button class="chip" aria-pressed="${!k}" data-t="${t}">${t}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$('chips').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.gi').forEach(f=>f.hidden=!(b.dataset.t==='All'||f.dataset.t===b.dataset.t||f.dataset.t==='*'));});
+$('gal').addEventListener('click',e=>{const f=e.target.closest('.gi[data-s]');if(!f)return;const[c,m]=f.dataset.c.split('|');
+  const lb=document.createElement('div');lb.className='gal-lb';lb.innerHTML='<button aria-label="Close">×</button><canvas width="1200" height="720"></canvas><p><b>'+c+'</b> · '+m+'</p>';
+  const cl=()=>{lb.remove();removeEventListener('keydown',kd)},kd=ev=>{if(ev.key==='Escape')cl();};lb.addEventListener('click',cl);addEventListener('keydown',kd);
+  document.body.appendChild(lb);const cv=lb.querySelector('canvas');scenes[f.dataset.s](cv.getContext('2d'),1200,720);});
+const T=[['Beta traveller','Trip diary','Wayanad · Beta journey','Over five days, we\u2019d formed a bond with the people there, especially the kids and like I mentioned before, everyone was welcoming and wonderful.'],
+['Beta traveller','Trip diary · on the kalari massage','Wayanad · Beta journey','It lasted an hour and twenty minutes, and I don\u2019t think I\u2019ve ever felt my body relax that deeply before.'],
+['Beta traveller','Trip diary · on the kalari massage','Wayanad · Beta journey','Overall, 10/10 and the best massage I\u2019ve ever gotten!']];
+$('tKolam').innerHTML=kolam(4,36,1);
+$('tNav').innerHTML=T.map((t,k)=>`<li><button class="${t[4]?'isHost':''}" role="tab" aria-selected="false" data-k="${k}"><span class="mono">${t[0][0]}</span><span><b>${t[0]}</b><small>${t[1]}</small></span></button></li>`).join('');
+let tc=-1,tt;const tq=$('tq');
+function showT(i,first){tc=i;clearTimeout(tt);const t=T[i];
+  const put=()=>{tq.classList.toggle('host',!!t[4]);$('tKind').textContent=t[4]?'Host family voice':'Beta traveller';$('tText').textContent=t[3];$('tMono').textContent=t[0][0];$('tName').textContent=t[0];$('tPlace').textContent=t[1];$('tTrip').textContent=t[2];
+    $('tNav').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+    const bar=$('tBar');bar.classList.remove('go');void bar.offsetWidth;if(!reduce)bar.classList.add('go');tq.classList.remove('swap');};
+  if(first||reduce){put();}else{tq.classList.add('swap');setTimeout(put,320);}
+  if(!reduce)tt=setTimeout(()=>showT((i+1)%T.length),8300);}
+$('tNav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showT(+b.dataset.k);});
+tq.addEventListener('mouseenter',()=>clearTimeout(tt));tq.addEventListener('mouseleave',()=>{if(!reduce){clearTimeout(tt);tt=setTimeout(()=>showT((tc+1)%T.length),4000);}});
+showT(0,true);
+
+/* mango-leaf toran */
+(function(){const svg=$('flags');let rt;
+ const build=()=>{const W=Math.max(320,Math.round(svg.getBoundingClientRect().width)||1100),H=130,sag=42,step=W<600?32:40;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('preserveAspectRatio','xMinYMin meet');
+  const Y=x=>{const t=x/W;return 6+4*sag*t*(1-t);};
+  const leaf=(s)=>`<path d="M0 0C10 9 11 34 0 60C-11 34 -10 9 0 0Z" fill="url(#lf)" transform="scale(${s})"/><path d="M0 3L0 56M0 16L-5 11M0 16L5 11M0 28L-6 22M0 28L6 22M0 40L-5 35M0 40L5 35" stroke="#1E4A25" stroke-width=".9" fill="none" transform="scale(${s})"/>`;
+  let h=`<defs><linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CC76B"/><stop offset=".6" stop-color="#3F8542"/><stop offset="1" stop-color="#245A2E"/></linearGradient></defs><path d="M0 6Q${W/2} ${6+2*sag} ${W} 6" fill="none" stroke="#C9A578" stroke-width="2.2"/>`;
+  for(let x=step/2,i=0;x<W;x+=step,i++){const y=Y(x);
+   h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="f" style="animation-delay:${(i*.17%2.6).toFixed(2)}s"><g transform="rotate(20)">${leaf(.72)}</g><g transform="rotate(-20)">${leaf(.72)}</g>${leaf(1)}</g></g>`;
+   if(i%3===1){const fx=x+step/2,fy=Y(fx);h+=`<g transform="translate(${fx.toFixed(1)} ${fy.toFixed(1)})"><path d="M0 0V22" stroke="#C9A578" stroke-width="1.2"/><g class="f" style="animation-delay:${(i*.11%2).toFixed(2)}s"><circle cy="30" r="9" fill="#F2A62E"/><circle cy="30" r="9" fill="none" stroke="#C9691A" stroke-width="1.2" stroke-dasharray="3 2.2"/><circle cy="30" r="4.5" fill="#D9741A"/><circle cy="30" r="1.6" fill="#7A2E0E"/></g></g>`;}
+  }
+  svg.innerHTML=h;};
+ build();addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,200);});})();
+
+/* ---------- departures board ---------- */
+const CH=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:';
+const cols=[5,6,13,4,3,9];
+function pad(s,n){s=String(s).toUpperCase();return (s+' '.repeat(n)).slice(0,n);}
+const rowsEl=$('boardRows');
+rowsEl.innerHTML=J.map(j=>{const vals=[j.time,j.flight,j.dest,j.code,j.gate,j.status];
+  return `<a class="brow" role="row" href="#j-${j.id}" aria-label="${j.flight} to ${j.dest}, ${j.status}">`+vals.map((v,k)=>`<span class="cells ${k===5?'status':''}" data-n="${cols[k]}">`+[...pad(v,cols[k])].map(ch=>`<span class="fl">${ch===' '?'&nbsp;':ch}</span>`).join('')+`</span>`).join('')+`</a>`;}).join('');
+function stClass(el,v){el.classList.remove('st-board','st-last','st-delay');if(/BOARD/.test(v))el.classList.add('st-board');if(/LAST/.test(v))el.classList.add('st-last');if(/DELAY/.test(v))el.classList.add('st-delay');}
+const jobs=[];
+function setCells(group,text,scramble){const target=pad(text,+group.dataset.n);[...group.children].forEach((el,i)=>{jobs.push({el,target:target[i],left:scramble?6+Math.floor(Math.random()*10)+i:0,idx:Math.floor(Math.random()*CH.length)});});}
+function tick(){for(let k=jobs.length-1;k>=0;k--){const j=jobs[k];if(j.left<=0){j.el.innerHTML=j.target===' '?'&nbsp;':j.target;j.el.classList.remove('go');jobs.splice(k,1);continue;}
+  j.left--;j.idx=(j.idx+1)%CH.length;j.el.textContent=CH[j.idx];j.el.classList.remove('go');void j.el.offsetWidth;j.el.classList.add('go');}}
+[...rowsEl.querySelectorAll('.status')].forEach((g,k)=>stClass(g,J[k].status));
+if(!reduce){setInterval(tick,55);
+  const bo=new IntersectionObserver(e=>{if(e[0].isIntersecting){bo.disconnect();[...rowsEl.children].forEach(r=>[...r.children].forEach((g,k)=>setCells(g,[...g.children].map(x=>x.textContent.replace(' ',' ')).join(''),true)));}},{threshold:.3});
+  bo.observe($('board'));
+  const cycle=['ON TIME','BOARDING','GATE OPEN','LAST CALL','DEPARTED','DELAYED'];
+  setInterval(()=>{const ks=J.map((j,i)=>i).filter(i=>J[i].id!=='pongal');const k=ks[Math.floor(Math.random()*ks.length)];const g=rowsEl.children[k].querySelector('.status');const cur=J[k].status;let nx=cycle[(cycle.indexOf(cur)+1)%cycle.length];if(nx==='DEPARTED')nx='ON TIME';J[k].status=nx;stClass(g,nx);setCells(g,nx,true);},5200);}
+(function clock(){const d=new Date();$('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');setTimeout(clock,20000);})();
+
+/* ---------- route map ---------- */
+const proj=(lat,lon)=>[(lon-72.5)/10*1000,(16.5-lat)/9.5*900];
+$('land').setAttribute('d','M'+[[73.8,16.5],[73.4,15.5],[74,14.8],[74.6,13.5],[74.85,12.9],[75.2,12],[75.9,11.2],[76.2,10.2],[76.3,9.5],[76.6,8.8],[77.1,8.1],[77.55,8.08],[78.1,8.8],[78.9,9.2],[79.3,10.3],[79.85,10.3],[79.85,11.2],[79.85,12],[80.2,13.1],[80.3,14.4],[80.1,15.5],[80.8,16.5]].map(p=>proj(p[0]*0+p[1],p[0]).map(v=>v.toFixed(0)).join(' ')).join('L')+'Z');
+const grat=$('grat');
+for(let lon=74;lon<=82;lon+=2){const[x]=proj(0,lon);grat.insertAdjacentHTML('beforeend',`<line x1="${x}" y1="0" x2="${x}" y2="900"/><text x="${x+4}" y="894">${lon}°E</text>`);}
+for(let lat=8;lat<=16;lat+=2){const[,y]=proj(lat,0);grat.insertAdjacentHTML('beforeend',`<line x1="0" y1="${y}" x2="1000" y2="${y}"/><text x="6" y="${y-5}">${lat}°N</text>`);}
+const stops=[{name:'Bengaluru',code:'SBC',lat:12.97,lon:77.59,origin:true,note:'Start'},{name:'Wayanad',code:'WYD',lat:11.69,lon:76.08,note:"Kalari with a teacher's family"},{name:'Nagarhole',code:'NGH',lat:12.05,lon:76.15,note:'Forest drive home',side:'l'},{name:'Mysuru',code:'MYS',lat:12.30,lon:76.64,note:'Dinner on the way'},{name:'Bengaluru',code:'SBC',lat:12.97,lon:77.59,end:true,note:'Home, late at night'}];
+stops.forEach(s=>{s.xy=proj(s.lat,s.lon);});
+let d=`M${stops[0].xy[0]} ${stops[0].xy[1]}`;
+for(let k=1;k<stops.length;k++){const[x1,y1]=stops[k-1].xy,[x2,y2]=stops[k].xy,mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),bend=(k%2?-1:1)*len*.26;
+  d+=` Q${(mx-dy/len*bend).toFixed(1)} ${(my+dx/len*bend).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;}
+$('routeBase').setAttribute('d',d);const live=$('routeLive');live.setAttribute('d',d);
+const RL=live.getTotalLength();live.style.strokeDasharray=RL;live.style.strokeDashoffset=RL;
+stops.forEach((s,k)=>{if(!k){s.at=0;return;}let best=0,bd=1e9;for(let l=0;l<=RL;l+=2){const p=live.getPointAtLength(l),dd=Math.hypot(p.x-s.xy[0],p.y-s.xy[1]);if(dd<bd){bd=dd;best=l;}}s.at=best/RL;});
+const pins=$('pins'),legs=$('legs');
+stops.forEach((s,k)=>{const[x,y]=s.xy,left=s.side==='l'||x>640,tx=left?x-16:x+16,an=left?'end':'start';
+  pins.insertAdjacentHTML('beforeend',`<g class="pin" data-k="${k}"><circle class="halo" cx="${x}" cy="${y}" r="7"/><circle class="core" cx="${x}" cy="${y}" r="7"/>${s.end?'':`<text x="${tx}" y="${y-3}" text-anchor="${an}">${s.name}</text><text class="co" x="${tx}" y="${y+14}" text-anchor="${an}">${s.code} · ${s.note}</text>`}</g>`);
+  if(!s.origin)legs.insertAdjacentHTML('beforeend',`<li data-k="${k}"><span class="code">${s.code}</span><b>${s.name}</b><small>${s.note}</small></li>`);});
+const mapPlane=$('mapPlane'),mapSec=$('routes');
+function mapProgress(p){live.style.strokeDashoffset=RL*(1-p);const l=Math.max(.5,p*RL),a=live.getPointAtLength(Math.max(0,l-1)),b=live.getPointAtLength(Math.min(RL,l+1));
+  mapPlane.setAttribute('transform',`translate(${b.x} ${b.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI}) scale(1.1)`);
+  pins.querySelectorAll('.pin').forEach(g=>g.classList.toggle('lit',p>=stops[g.dataset.k].at-.005));legs.querySelectorAll('li').forEach(li=>li.classList.toggle('lit',p>=stops[li.dataset.k].at-.005));}
+
+/* ---------- passport stamps ---------- */
+function circText(id,r,txt,top){const d=top?`M ${100-r} 100 A ${r} ${r} 0 0 1 ${100+r} 100`:`M ${100-r} 100 A ${r} ${r} 0 0 0 ${100+r} 100`;
+  return `<defs><path id="${id}" d="${d}"/></defs><text font-size="12.5" letter-spacing="2" fill="currentColor"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${txt}</textPath></text>`;}
+const stampDefs=[
+ {col:'#7A4A2A',r:-8,svg:`<circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="1.5"/>${circText('s1a',64,'SPITI VALLEY · HIMACHAL',true)}${circText('s1b',74,'KEY GOMPA · 4,166 M',false)}
+   <path d="M52 124 L78 88 L92 104 L110 76 L148 124Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M94 124 v-10 h12 v10 M90 114 q10 -16 20 0 M100 98 v-8 M97 90 l3 -6 3 6" fill="none" stroke="currentColor" stroke-width="3"/><text x="100" y="146" font-size="12" text-anchor="middle" fill="currentColor">14 JUL 2027</text>`},
+ {col:'#A3432A',r:6,svg:`<rect x="10" y="30" width="180" height="140" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><rect x="20" y="40" width="160" height="120" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+   <text x="100" y="62" font-size="15" text-anchor="middle" fill="currentColor" letter-spacing="2">RANN OF KUTCH</text><circle cx="140" cy="88" r="10" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M30 128 Q70 110 110 126 T172 122" fill="none" stroke="currentColor" stroke-width="2.5"/>
+   <g transform="translate(78 124) scale(1.15)" fill="currentColor"><ellipse cx="0" cy="-15" rx="13" ry="6.5"/><ellipse cx="-1" cy="-20" rx="7" ry="6"/><path d="M10 -16 Q16 -18 18 -28" stroke="currentColor" stroke-width="4" fill="none"/><ellipse cx="21" cy="-29" rx="4.5" ry="2.3"/><path d="M-9 -11 L-5 0 M-6 -11 L-2 0 M6 -11 L4 0 M9 -11 L8 0" stroke="currentColor" stroke-width="2"/></g>
+   <text x="100" y="150" font-size="12" text-anchor="middle" fill="currentColor">ENTRY · BHJ · 02 DEC 2026</text>`},
+ {col:'#3F6B2F',r:-4,svg:`<ellipse cx="100" cy="100" rx="94" ry="70" fill="none" stroke="currentColor" stroke-width="4"/><ellipse cx="100" cy="100" rx="84" ry="60" fill="none" stroke="currentColor" stroke-width="1.5"/>
+   <text x="100" y="72" font-size="14" text-anchor="middle" fill="currentColor" letter-spacing="2">VEMBANAD · KERALA</text><path d="M34 110 Q100 126 160 108 Q166 94 172 78 L170 78 Q162 96 156 104 Q100 118 34 106Z" fill="currentColor"/>
+   ${Array.from({length:11},(_,k)=>`<circle cx="${48+k*10}" cy="${104+Math.sin(k/11*Math.PI)*4}" r="2.6" fill="currentColor"/><path d="M${48+k*10} ${106+Math.sin(k/11*Math.PI)*4} l-6 10" stroke="currentColor" stroke-width="1.5"/>`).join('')}
+   <text x="100" y="142" font-size="12" text-anchor="middle" fill="currentColor">COK · 19 OCT 2026</text>`},
+ {col:'#1F5E7A',r:9,svg:`<path d="M100 8 L180 54 L180 146 L100 192 L20 146 L20 54Z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M100 20 L170 60 L170 140 L100 180 L30 140 L30 60Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+   <text x="100" y="62" font-size="12" text-anchor="middle" fill="currentColor" letter-spacing="1.5">LIVING ROOT</text><text x="100" y="78" font-size="12" text-anchor="middle" fill="currentColor" letter-spacing="1.5">BRIDGES</text>
+   <path d="M44 104 Q100 150 156 104 M44 96 Q100 138 156 96 M40 90 V130 M160 90 V130" fill="none" stroke="currentColor" stroke-width="3"/><path d="M54 138 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="currentColor" stroke-width="2"/>
+   <text x="100" y="160" font-size="11.5" text-anchor="middle" fill="currentColor">GAU · 08 NOV 2026</text>`},
+ {col:'#2A7F8C',r:-11,svg:`<circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 5"/><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="3"/>${circText('s5a',64,'SWARAJ DWEEP · ANDAMAN',true)}${circText('s5b',72,'IXZ · 21 JAN 2027',false)}
+   <g fill="currentColor" transform="translate(100 104)"><ellipse rx="22" ry="17"/><circle cx="0" cy="-24" r="7"/><ellipse cx="-22" cy="-12" rx="11" ry="5" transform="rotate(-35 -22 -12)"/><ellipse cx="22" cy="-12" rx="11" ry="5" transform="rotate(35 22 -12)"/><ellipse cx="-18" cy="16" rx="8" ry="4" transform="rotate(35 -18 16)"/><ellipse cx="18" cy="16" rx="8" ry="4" transform="rotate(-35 18 16)"/></g>
+   <path d="M60 138 q10 -5 20 0 t20 0 t20 0 t20 0" fill="none" stroke="currentColor" stroke-width="2.5"/>`},
+ {col:'#5B4A7A',r:5,svg:`<rect x="8" y="36" width="184" height="128" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><text x="100" y="62" font-size="14" text-anchor="middle" fill="currentColor" letter-spacing="2">ELLA · SRI LANKA</text>
+   <path d="M24 106 H176 M24 106 V132 M176 106 V132" fill="none" stroke="currentColor" stroke-width="3"/>${Array.from({length:6},(_,k)=>`<path d="M${30+k*24} 132 V120 a9 9 0 0 1 18 0 V132" fill="none" stroke="currentColor" stroke-width="2.5"/>`).join('')}
+   <rect x="46" y="92" width="30" height="11" fill="currentColor"/><rect x="80" y="92" width="30" height="11" fill="currentColor"/><rect x="114" y="92" width="30" height="11" fill="currentColor"/>
+   <path d="M160 70 q-14 4 -12 18 q14 -2 12 -18Z M150 86 l-6 8" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+   <text x="100" y="154" font-size="11.5" text-anchor="middle" fill="currentColor">VISA ON ARRIVAL · 03 MAR 2027</text>`}
+];
+stampDefs[0]={col:'#7A4A2A',r:-8,svg:`<circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="1.5"/>${circText('s1a',64,'WAYANAD · KALARI',true)}${circText('s1b',74,'BETA JOURNEY · 5 DAYS',false)}<path d="M66 128H134V98H66ZM76 98V82H124V98M88 82V72H112V82" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="78" cy="134" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="122" cy="134" r="8" fill="none" stroke="currentColor" stroke-width="3"/><text x="100" y="151" font-size="10" text-anchor="middle" fill="currentColor">WYD</text>`};
+stampDefs[1]={col:'#A3432A',r:6,svg:`<rect x="10" y="30" width="180" height="140" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><rect x="20" y="40" width="160" height="120" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="100" y="62" font-size="14" text-anchor="middle" fill="currentColor" letter-spacing="1.5">JALLIKATTU</text><text x="100" y="77" font-size="10" text-anchor="middle" fill="currentColor" letter-spacing="2">PONGAL</text><path d="M70 136H130V126H124V116H118V106H112V98H106V92H94V98H88V106H82V116H76V126H70Z" fill="none" stroke="currentColor" stroke-width="3"/><text x="100" y="152" font-size="11" text-anchor="middle" fill="currentColor">CLUB INVITE</text>`};
+stampDefs[2].svg=stampDefs[2].svg.replace('VEMBANAD · KERALA','NAGARHOLE').replace('COK · 19 OCT 2026','FOREST ROAD HOME');
+stampDefs[3]={col:'#1F5E7A',r:9,svg:`<circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="1.5"/>${circText('s4a',64,'THEYYAM · HANDS ON',true)}${circText('s4b',74,'HELP THE PERFORMERS',false)}<rect x="58" y="98" width="84" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M66 107h12M86 107h12M106 107h12M126 107h8" stroke="currentColor" stroke-width="3"/><path d="M58 126H142" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5"/>`};
+stampDefs[4]={col:'#6B4A2E',r:-11,svg:`<circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 5"/><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="3"/>${circText('s5a',64,'MYSURU · DINNER',true)}${circText('s5b',72,'ON THE WAY HOME',false)}<path d="M72 96h56v20a20 20 0 0 1-20 20H92a20 20 0 0 1-20-20zM128 102h7a9 9 0 0 1 0 18h-7M86 86q-5-8 0-16M100 86q-5-8 0-16M114 86q-5-8 0-16" fill="none" stroke="currentColor" stroke-width="3"/>`};
+stampDefs[5]={col:'#5B4A7A',r:5,svg:`<rect x="8" y="36" width="184" height="128" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><text x="100" y="62" font-size="15" text-anchor="middle" fill="currentColor" letter-spacing="1.5">BENGALURU</text><text x="100" y="76" font-size="9.5" text-anchor="middle" fill="currentColor" letter-spacing="2">HOME</text><path d="M44 122Q100 144 156 122ZM100 118V84L128 116Z" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor">${[0,1,2,3,4].map(k=>`<circle cx="${60+k*20}" cy="146" r="2.2"/>`).join('')}</g><text x="100" y="158" font-size="10" text-anchor="middle" fill="currentColor">LATE AT NIGHT</text>`};
+$('stamps').innerHTML=stampDefs.map((s,k)=>`<svg class="stamp" viewBox="0 0 200 200" style="--r:${s.r}deg;color:${s.col}" aria-label="Passport stamp"><g filter="url(#ink)" opacity=".88">${s.svg}</g></svg>`).join('');
+function mrz(sur,given){const name=(sur+'<<'+given).toUpperCase().replace(/[^A-Z<]/g,'<');const l1=('P<BDR'+name+'<'.repeat(44)).slice(0,44);const l2=('BR2026AWK<9BDR8810018<2710011<<<<<<<<<<<<<04').slice(0,44);$('mrz').innerHTML=l1+'<br>'+l2;}
+mrz('TRAVELLER','CURIOUS');
+
+/* ---------- way ---------- */
+const draw=$('wayDraw'),WL=draw.getTotalLength();draw.style.strokeDasharray=WL;draw.style.strokeDashoffset=WL;
+const wayPlane=$('wayPlane'),way=document.querySelector('.way'),steps=[...document.querySelectorAll('.step')],waySvg=draw.ownerSVGElement,wps=$('wayPlaneSvg');
+function wayProgress(p){draw.style.strokeDashoffset=WL*(1-p);const r=waySvg.getBoundingClientRect();if(!r.width)return;const sx=r.width/1000,sy=r.height/120;
+  const l=Math.max(1,p*WL),a=draw.getPointAtLength(l-1),b=draw.getPointAtLength(Math.min(WL,l+1));wps.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
+  wayPlane.setAttribute('transform',`translate(${b.x*sx} ${b.y*sy}) rotate(${Math.atan2((b.y-a.y)*sy,(b.x-a.x)*sx)*180/Math.PI})`);wayPlane.style.opacity=p>.01?1:0;}
 
 /* ---------- reveal + stamps ---------- */
 if(!reduce&&'IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');if(e.target.id==='quote')e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.9){el.classList.add('pending');const sib=[...el.parentElement.querySelectorAll(':scope > .reveal')];if(sib.length>2)el.style.transitionDelay=(sib.indexOf(el)%3*.12)+'s';io.observe(el);}else if(el.id==='quote')el.classList.add('in');});
+  const stamps=[...document.querySelectorAll('.stamp')];
+  if(stamps[0].getBoundingClientRect().top>innerHeight){stamps.forEach(s=>s.classList.add('pend'));
+    const so=new IntersectionObserver(e=>{if(e[0].isIntersecting){so.disconnect();stamps.forEach((s,k)=>setTimeout(()=>{s.classList.add('thud');s.classList.remove('pend');},500+k*380));}},{threshold:.35});so.observe($('stamps'));}
   const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,end=+el.dataset.count,s=performance.now();
     const tk=n=>{const p=Math.min(1,(n-s)/1500);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tk);};requestAnimationFrame(tk);}),{threshold:.6});
   document.querySelectorAll('[data-count]').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight)co.observe(el);});
@@ -1344,7 +1698,8 @@ evP();
 const nav=$('nav'),bar=$('progBar'),pp=$('progPlane'),prog=document.querySelector('.progress');let ticking=false;
 function secP(el,start,span){const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,(innerHeight*start-r.top)/(r.height*span+innerHeight*.2)));}
 function onScroll(){const y=scrollY,max=document.documentElement.scrollHeight-innerHeight,f=max>0?y/max:0;pp.style.left=`calc(${f*100}% - ${f*40}px)`;bar.style.width=`calc(${f*100}% - ${f*40}px + ${40-8}px*${f>0?1:0})`;prog.style.setProperty('--navh',nav.offsetHeight+'px');prog.classList.add('go');clearTimeout(prog._t);prog._t=setTimeout(()=>prog.classList.remove('go'),220);document.body.classList.add('scrolling');clearTimeout(window._sc);window._sc=setTimeout(()=>document.body.classList.remove('scrolling'),200);evP();nav.classList.toggle('scrolled',y>30);
-  ticking=false;}
+  const mp=secP(mapSec,.75,.75);mapProgress(reduce?(mp>0?1:0):mp);const wp=secP(way,.85,.7);wayProgress(reduce?(wp>0?1:0):wp);
+  steps.forEach((s,k)=>s.classList.toggle('lit',innerWidth<=900?s.getBoundingClientRect().top<innerHeight*.7:wp>=(k+.3)/steps.length));ticking=false;}
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});addEventListener('resize',onScroll);onScroll();
 
 /* menu */
@@ -1352,11 +1707,34 @@ const mb=$('menuBtn'),links=$('links');
 mb.addEventListener('click',()=>{const o=links.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';});
 links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='Menu';}});
 
-/* ---------- enquiry ---------- */
-$('enqForm').addEventListener('submit',e=>{e.preventDefault();const n=$('e-name').value.trim(),m=$('e-email').value.trim(),note=$('enqNote');
-  if(!n){note.textContent='Please add your name.';$('e-name').focus();return;}
-  if(!/^\S+@\S+\.\S+$/.test(m)){note.textContent='Please add a valid email.';$('e-email').focus();return;}
-  note.textContent='Thank you, '+n.split(' ')[0]+'. (Preview only: this form isn\'t connected to an inbox yet.)';});
+/* ---------- boarding pass ---------- */
+const CITY={dubai:'DXB','abu dhabi':'AUH',doha:'DOH',mumbai:'BOM',delhi:'DEL','new delhi':'DEL',bengaluru:'BLR',bangalore:'BLR',chennai:'MAA',kolkata:'CCU',hyderabad:'HYD',london:'LHR',paris:'CDG',frankfurt:'FRA',amsterdam:'AMS',singapore:'SIN','new york':'JFK',toronto:'YYZ',sydney:'SYD',melbourne:'MEL','kuala lumpur':'KUL',bangkok:'BKK',tokyo:'HND','san francisco':'SFO','los angeles':'LAX',muscat:'MCT',riyadh:'RUH'};
+const monthSel=$('f-month');const mn=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const now0=new Date();for(let k=0;k<12;k++){const m0=now0.getMonth()+k,m=m0%12,y=now0.getFullYear()+Math.floor(m0/12);monthSel.insertAdjacentHTML('beforeend',`<option value="${mn[m]} ${y}">${mn[m]} ${y}</option>`);}
+monthSel.selectedIndex=0;
+const flip=el=>{el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');};
+function set(id,v,anim){const el=$(id);if(el.textContent!==v){el.textContent=v;if(anim)flip(el);}}
+function hash(s){let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0;}
+function barcode(seed){const cv=$('barcode'),c=cv.getContext('2d'),W=cv.width,H=cv.height,r=rng(seed);c.clearRect(0,0,W,H);c.fillStyle='#2F2620';
+  const rows=6,rh=H/rows;for(let y=0;y<rows;y++){let x=0;c.fillRect(0,y*rh,6,rh-2);c.fillRect(10,y*rh,2,rh-2);x=18;while(x<W-20){const w=1+Math.floor(r()*4);if(r()>.45)c.fillRect(x,y*rh,w*2,rh-2);x+=w*2+2;}c.fillRect(W-12,y*rh,2,rh-2);c.fillRect(W-7,y*rh,7,rh-2);}}
+function updatePass(anim){
+  const j=J.find(x=>x.code===$('f-journey').value);const fromRaw=$('f-from').value.trim()||'Bengaluru';const code=CITY[fromRaw.toLowerCase()]||fromRaw.replace(/[^a-z]/gi,'').slice(0,3).toUpperCase()||'BLR';
+  const name=$('f-name').value.trim();const n=+$('f-size').value;const row=10+(hash(j.code)%18);const seats=Array.from({length:n},(_,k)=>row+'ABCDEF'[k]).join(' ');
+  set('codeFrom',code,anim);set('cityFrom',fromRaw.replace(/\b\w/g,m=>m.toUpperCase()));set('codeTo',j.code,anim);set('cityTo',j.city);set('flightNo',j.flight);
+  set('vBoard',j.board);set('sBoard',j.board);set('vGate',j.gate,anim);set('vSeat',seats);set('sFrom',code);set('sTo',j.code,anim);set('sFlight',j.flight);set('sGate',j.gate);set('sSeat',seats);set('sDate',monthSel.value);
+  set('sName',name?name.toUpperCase():'—');
+  const parts=name.split(/\s+/).filter(Boolean);$('ppSur').textContent=parts.length>1?parts.slice(-1)[0].toUpperCase():'TRAVELLER';$('ppGiven').textContent=parts.length?parts.slice(0,parts.length>1?-1:1).join(' ').toUpperCase():'CURIOUS';
+  mrz($('ppSur').textContent,$('ppGiven').textContent.replace(/ /g,'<'));
+  barcode(hash(code+j.code+name+n+monthSel.value));$('checked').classList.remove('on');}
+['f-name','f-from'].forEach(id=>$(id).addEventListener('input',()=>updatePass(false)));
+['f-from'].forEach(id=>$(id).addEventListener('change',()=>updatePass(true)));
+['f-journey','f-size','f-month'].forEach(id=>$(id).addEventListener('change',()=>updatePass(true)));
+updatePass(false);
+$('bpForm').addEventListener('submit',e=>{e.preventDefault();const n=$('f-name').value.trim(),m=$('f-email').value.trim(),note=$('formNote');
+  if(!n){note.textContent='Add a passenger name so your host knows who to write to.';$('f-name').focus();return;}
+  if(!/^\S+@\S+\.\S+$/.test(m)){note.textContent='Add a valid email, like you@example.com.';$('f-email').focus();return;}
+  const ck=$('checked');ck.classList.remove('on');void ck.getBoundingClientRect();ck.classList.add('on');
+  note.textContent=`You're checked in, ${n.split(' ')[0]}. (Preview only: this form isn't connected to an inbox yet.)`;});
 })();
 </script>
 
