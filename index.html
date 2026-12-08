@@ -316,6 +316,30 @@ footer{background:#060C14;color:var(--on-dark)}
 .foot small{color:var(--on-dark-soft)}
 
 /* combined sections */
+.pk-more summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font:500 .72rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--saffron);padding:10px 0;border-top:1px dashed rgba(230,169,58,.35)}
+.pk-more summary::-webkit-details-marker{display:none}
+.pk-more summary span{font:700 .66rem var(--mono);background:rgba(230,169,58,.16);border-radius:999px;padding:2px 8px}
+.pk-more summary::after{content:"+";margin-left:auto;font:400 1.2rem/1 var(--mono);transition:transform .3s}
+.pk-more[open] summary::after{transform:rotate(45deg)}
+.pk-more .inc{margin-top:8px}
+.pk-body .btn{margin-top:auto}
+.sdots{display:none}
+@media (max-width:640px){
+  .pillars,.hands,.aud,.journeys,.pk-grid,.gal{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-16px;padding:4px 16px 16px;scrollbar-width:none;align-items:stretch}
+  .pillars::-webkit-scrollbar,.hands::-webkit-scrollbar,.aud::-webkit-scrollbar,.journeys::-webkit-scrollbar,.pk-grid::-webkit-scrollbar,.gal::-webkit-scrollbar{display:none}
+  .pillars>*,.hands>*,.aud>*,.journeys>*,.pk-grid>*,.gal>*{flex:0 0 84%;scroll-snap-align:center;opacity:1!important;transform:none!important}
+  .gal>*{height:230px}
+  .sdots{display:flex;justify-content:center;gap:7px;margin:2px 0 10px}
+  .sdots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s,width .3s}
+  .sdots i.on{background:var(--saffron);width:20px;border-radius:4px}
+  .stats{grid-template-columns:repeat(3,1fr)!important;gap:12px;padding-top:22px;margin-top:36px}
+  .stats .stat p{font-size:.78rem;line-height:1.45}
+  #club .club-steps{grid-template-columns:1fr 1fr}
+  #club .club-steps li{grid-template-columns:1fr;padding:12px}
+  #club .club-steps li::before{grid-row:auto;width:30px;height:30px;font-size:.8rem}
+  #club .club-steps b{font-size:1.15rem}
+  #club .club-steps span{font-size:.82rem}
+}
 #journeys .board-note{margin:12px 0 44px}
 #tNav{gap:6px;align-content:start}#tNav small{display:block;line-height:1.3}
 #tNav button{padding:8px 12px;border-radius:12px}
@@ -1019,17 +1043,17 @@ setEm();document.getElementById('ldKolam').innerHTML=kolam(3,30);</script>
       <article class="pk reveal"><header><span class="pk-k">5 days · beta journey</span><h3>Wayanad</h3><p>Kalari with a teacher's family, and the forest road home.</p></header>
         <div class="pk-body"><div class="pk-price">Price<b>On request</b><small>send us an enquiry</small></div><div class="mrow"><p>By road from Bengaluru</p><div class="mst"><figure class="ms"><span class="top">WYD</span><i lang="ml">വയനാട്</i><b>Wayanad</b></figure><figure class="ms"><span class="top">NGH</span><i lang="kn">ನಾಗರಹೊಳೆ</i><b>Nagarhole</b></figure><figure class="ms"><span class="top">MYS</span><i lang="kn">ಮೈಸೂರು</i><b>Mysuru</b></figure></div></div>
         <ul class="modes"><li>By road</li><li>Small group</li></ul>
-        <ul class="inc"><li><b>Learn</b> kalari and yoga sessions with your kalari teacher</li><li><b>Food</b> home-cooked meals with your host family</li><li><b>Massage</b> a traditional kalari massage from a kalari master and his wife</li><li><b>Forest</b> the drive home through Nagarhole</li><li><b>Dinner</b> in Mysuru on the way back</li><li><b>Comfort</b> a nearby resort overlooking the valley, if you prefer</li></ul>
+        <details class="pk-more"><summary>What's included <span>6</span></summary><ul class="inc"><li><b>Learn</b> kalari and yoga sessions with your kalari teacher</li><li><b>Food</b> home-cooked meals with your host family</li><li><b>Massage</b> a traditional kalari massage from a kalari master and his wife</li><li><b>Forest</b> the drive home through Nagarhole</li><li><b>Dinner</b> in Mysuru on the way back</li><li><b>Comfort</b> a nearby resort overlooking the valley, if you prefer</li></ul></details>
         <a class="btn" href="#checkin">Ask about Wayanad</a></div></article>
       <article class="pk feat reveal"><header><span class="ribbon">Members only</span><span class="pk-k">Pongal · dates to follow</span><h3>Jallikattu</h3><p>Help get ready for Jallikattu during Pongal.</p></header>
         <div class="pk-body"><div class="pk-price">By<b>Invite</b><small>Bodhirasa Traveller's Club</small></div><div class="mrow"><p>How members are chosen</p><div class="mst"><figure class="ms"><span class="top">1</span><i>&nbsp;</i><b>Travel</b></figure><figure class="ms"><span class="top">2</span><i>&nbsp;</i><b>Be rated</b></figure><figure class="ms"><span class="top">3</span><i>&nbsp;</i><b>Join</b></figure></div></div>
         <ul class="modes"><li>Seasonal</li><li>One-time trips</li></ul>
-        <ul class="inc"><li><b>Ratings</b> community members and stakeholders rate the travellers who visit them</li><li><b>Club</b> highly rated travellers become members</li><li><b>Invites</b> members are invited to seasonal or one-time trips</li><li><b>Example</b> Jallikattu during Pongal</li></ul>
+        <details class="pk-more"><summary>What's included <span>4</span></summary><ul class="inc"><li><b>Ratings</b> community members and stakeholders rate the travellers who visit them</li><li><b>Club</b> highly rated travellers become members</li><li><b>Invites</b> members are invited to seasonal or one-time trips</li><li><b>Example</b> Jallikattu during Pongal</li></ul></details>
         <a class="btn solid" href="club.html">How the club works</a></div></article>
       <article class="pk reveal"><header><span class="pk-k">Six experiences</span><h3>Hands on</h3><p>Learn, watch and live the culture.</p></header>
         <div class="pk-body"><div class="pk-price">Dates<b>To follow</b><small>some are seasonal</small></div><div class="mrow"><p>Travellers don't just watch</p><div class="mst"><figure class="ms"><span class="top">KAL</span><i>&nbsp;</i><b>Kalari</b></figure><figure class="ms"><span class="top">POT</span><i>&nbsp;</i><b>Pottery</b></figure><figure class="ms"><span class="top">ARC</span><i>&nbsp;</i><b>Archery</b></figure></div></div>
         <ul class="modes"><li>Hands on</li><li>Small group</li></ul>
-        <ul class="inc"><li><b>Cooking</b> ritual cooking alongside your hosts</li><li><b>Pottery</b> traditional pottery, with your own hands</li><li><b>Kalari</b> sessions with a kalari teacher</li><li><b>Archery</b> pick up a bow and learn</li><li><b>Theyyam</b> help the performers get ready</li><li><b>Jallikattu</b> help get ready during Pongal</li></ul>
+        <details class="pk-more"><summary>What's included <span>6</span></summary><ul class="inc"><li><b>Cooking</b> ritual cooking alongside your hosts</li><li><b>Pottery</b> traditional pottery, with your own hands</li><li><b>Kalari</b> sessions with a kalari teacher</li><li><b>Archery</b> pick up a bow and learn</li><li><b>Theyyam</b> help the performers get ready</li><li><b>Jallikattu</b> help get ready during Pongal</li></ul></details>
         <a class="btn" href="#handson">See all six</a></div></article>
     </div>
     <p class="note">Prices and dates on request. Send us an enquiry.</p>
@@ -1656,6 +1680,13 @@ const wayPlane=$('wayPlane'),way=document.querySelector('.way'),steps=[...docume
 function wayProgress(p){draw.style.strokeDashoffset=WL*(1-p);const r=waySvg.getBoundingClientRect();if(!r.width)return;const sx=r.width/1000,sy=r.height/120;
   const l=Math.max(1,p*WL),a=draw.getPointAtLength(l-1),b=draw.getPointAtLength(Math.min(WL,l+1));wps.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
   wayPlane.setAttribute('transform',`translate(${b.x*sx} ${b.y*sy}) rotate(${Math.atan2((b.y-a.y)*sy,(b.x-a.x)*sx)*180/Math.PI})`);wayPlane.style.opacity=p>.01?1:0;}
+
+/* ---------- swipe dots (phones) ---------- */
+document.querySelectorAll('.pillars,.hands,.aud,.journeys,.pk-grid,.gal').forEach(row=>{
+  const kids=[...row.children];if(kids.length<2)return;const d=document.createElement('div');d.className='sdots';d.setAttribute('aria-hidden','true');
+  d.innerHTML=kids.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('');row.after(d);
+  row.addEventListener('scroll',()=>{const c=row.scrollLeft+row.clientWidth/2;let best=0,bd=1e9;kids.forEach((k,i)=>{if(k.hidden)return;const m=k.offsetLeft+k.offsetWidth/2-row.offsetLeft,dd=Math.abs(m-c);if(dd<bd){bd=dd;best=i;}});
+    [...d.children].forEach((x,i)=>x.classList.toggle('on',i===best));},{passive:true});});
 
 /* ---------- about tabs ---------- */
 const tabBar=$('aboutTabs');
